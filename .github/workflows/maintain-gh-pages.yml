@@ -1,0 +1,81 @@
+name: Maintain gh-pages
+
+on:
+  schedule:
+    # Weekly on Sunday at 04:00 UTC
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: maintain-gh-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  maintain:
+    name: Prune closed PR previews and squash gh-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch gh-pages
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Prune closed PR previews and squash history
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          OLD_HEAD=$(git rev-parse HEAD)
+          COMMIT_COUNT=$(git rev-list --count HEAD)
+          echo "Current gh-pages HEAD: $OLD_HEAD ($COMMIT_COUNT commits)"
+
+          # Query open PR numbers in talmolab/sleap-io so we only remove closed previews.
+          OPEN_PRS=$(gh api --paginate repos/talmolab/sleap-io/pulls?state=open --jq '.[].number' || echo "")
+          echo "Open PRs in talmolab/sleap-io: ${OPEN_PRS:-<none>}"
+
+          TREE_SHA=$(git rev-parse HEAD^{tree})
+          PRUNED=0
+
+          # Inspect pr/ subtree via git plumbing (preserves symlinks and avoids checkout).
+          if git ls-tree "$TREE_SHA" pr | grep -q .; then
+            PR_TREE=$(git ls-tree "$TREE_SHA" pr | awk '{print $3}')
+            NEW_PR_ENTRIES=$(mktemp)
+            while IFS= read -r line; do
+              pr_num=$(printf '%s\n' "$line" | cut -f2)
+              if printf '%s\n' "$OPEN_PRS" | grep -qx "$pr_num"; then
+                printf '%s\n' "$line" >> "$NEW_PR_ENTRIES"
+              else
+                echo "Pruning closed PR preview: pr/$pr_num"
+                PRUNED=1
+              fi
+            done < <(git ls-tree "$PR_TREE")
+
+            if [ "$PRUNED" -eq 1 ]; then
+              NEW_ROOT_ENTRIES=$(mktemp)
+              git ls-tree "$TREE_SHA" | awk -F'\t' '$2 != "pr"' > "$NEW_ROOT_ENTRIES"
+              if [ -s "$NEW_PR_ENTRIES" ]; then
+                NEW_PR_TREE=$(git mktree < "$NEW_PR_ENTRIES")
+                printf '040000 tree %s\tpr\n' "$NEW_PR_TREE" >> "$NEW_ROOT_ENTRIES"
+              fi
+              TREE_SHA=$(git mktree < "$NEW_ROOT_ENTRIES")
+              rm -f "$NEW_ROOT_ENTRIES"
+            fi
+            rm -f "$NEW_PR_ENTRIES"
+          fi
+
+          if [ "$COMMIT_COUNT" -le 1 ] && [ "$PRUNED" -eq 0 ]; then
+            echo "gh-pages already has 1 commit and no closed PR previews to prune."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          NEW_COMMIT=$(git commit-tree "$TREE_SHA" -m "Squash gh-pages history and prune closed PR previews")
+          git push --force-with-lease="refs/heads/gh-pages:$OLD_HEAD" origin "$NEW_COMMIT:refs/heads/gh-pages"
+          echo "Squashed gh-pages ($COMMIT_COUNT commits -> 1 commit: $NEW_COMMIT)"
