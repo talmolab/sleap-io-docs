@@ -1,0 +1,206 @@
+[
+  {
+    "version": "dev",
+    "title": "dev",
+    "aliases": []
+  },
+  {
+    "version": "v0.10.0a0",
+    "title": "v0.10.0a0",
+    "aliases": [
+      "prerelease"
+    ]
+  },
+  {
+    "version": "v0.9.6",
+    "title": "v0.9.6",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
+    "version": "v0.9.5",
+    "title": "v0.9.5",
+    "aliases": []
+  },
+  {
+    "version": "v0.9.4",
+    "title": "v0.9.4",
+    "aliases": []
+  },
+  {
+    "version": "v0.9.3",
+    "title": "v0.9.3",
+    "aliases": []
+  },
+  {
+    "version": "v0.9.2",
+    "title": "v0.9.2",
+    "aliases": []
+  },
+  {
+    "version": "v0.9.1",
+    "title": "v0.9.1",
+    "aliases": []
+  },
+  {
+    "version": "v0.9.0",
+    "title": "v0.9.0",
+    "aliases": []
+  },
+  {
+    "version": "v0.8.0",
+    "title": "v0.8.0",
+    "aliases": []
+  },
+  {
+    "version": "v0.7.1",
+    "title": "v0.7.1",
+    "aliases": []
+  },
+  {
+    "version": "v0.7.0",
+    "title": "v0.7.0",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.5",
+    "title": "v0.6.5",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.4",
+    "title": "v0.6.4",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.3",
+    "title": "v0.6.3",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.2",
+    "title": "v0.6.2",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.1",
+    "title": "v0.6.1",
+    "aliases": []
+  },
+  {
+    "version": "v0.6.0",
+    "title": "v0.6.0",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.8",
+    "title": "v0.5.8",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.7",
+    "title": "v0.5.7",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.6",
+    "title": "v0.5.6",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.5",
+    "title": "v0.5.5",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.4",
+    "title": "v0.5.4",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.3",
+    "title": "v0.5.3",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.2",
+    "title": "v0.5.2",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.1",
+    "title": "v0.5.1",
+    "aliases": []
+  },
+  {
+    "version": "v0.5.0",
+    "title": "v0.5.0",
+    "aliases": []
+  },
+  {
+    "version": "0.4.1",
+    "title": "v0.4.1",
+    "aliases": []
+  },
+  {
+    "version": "0.4.0",
+    "title": "v0.4.0",
+    "aliases": []
+  },
+  {
+    "version": "0.3.0",
+    "title": "v0.3.0",
+    "aliases": []
+  },
+  {
+    "version": "v0.2.0",
+    "title": "v0.2.0",
+    "aliases": []
+  },
+  {
+    "version": "0.1.11",
+    "title": "v0.1.11",
+    "aliases": []
+  },
+  {
+    "version": "0.1.10",
+    "title": "v0.1.10",
+    "aliases": []
+  },
+  {
+    "version": "0.1.9",
+    "title": "v0.1.9",
+    "aliases": []
+  },
+  {
+    "version": "0.1.7",
+    "title": "v0.1.7",
+    "aliases": []
+  },
+  {
+    "version": "0.1.6",
+    "title": "v0.1.6",
+    "aliases": []
+  },
+  {
+    "version": "0.1.5",
+    "title": "v0.1.5",
+    "aliases": []
+  },
+  {
+    "version": "0.1.4",
+    "title": "v0.1.4",
+    "aliases": []
+  },
+  {
+    "version": "0.1.1",
+    "title": "v0.1.1",
+    "aliases": []
+  },
+  {
+    "version": "0.1.0",
+    "title": "v0.1.0",
+    "aliases": []
+  }
+]
