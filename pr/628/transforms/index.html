@@ -5120,6 +5120,13 @@ view, so training can still supervise against it.</p>
 <p>This is a deliberate exception to the rule that helpers which hide a node clear
 its coordinates (see <a href="../model/poses/#point-flags-and-states">Rule 2</a>). Points
 that were unlabeled, or had no location, are left as they were.</p>
+<p>Only SLP format 3.0 stores these occluded estimates (the 2.x layout can't tell
+them from stale positions, see <a href="../formats/slp/#which-layout-a-save-writes">Which layout a save writes</a>),
+so saving transformed labels with a point outside the frame writes format 3.0
+by default, with a <code>SlpLayoutWarning</code>, even when the source was a 2.x file. That
+includes <code>sio transform</code> and <code>transform_labels</code> with embedded videos. Pass
+<code>slp_version="v2"</code> (<code>--slp-version v2</code>) to keep the 2.x layout: the coordinates
+are written, but loading that file reads those points as absent by default.</p>
 <p>Exporters that write occluded estimates keep these coordinates too: COCO and
 Ultralytics ternary export write them as <code>v=1</code> with coordinates outside the
 image. To drop them instead, clear them after transforming, for example with
