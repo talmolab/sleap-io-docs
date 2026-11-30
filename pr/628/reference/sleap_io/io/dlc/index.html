@@ -1,0 +1,4982 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://io.sleap.ai/reference/sleap_io/io/dlc/">
+      
+      
+        <link rel="prev" href="../csv/">
+      
+      
+        <link rel="next" href="../format_defaults/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>dlc - sleap-io documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../../../assets/_markdown_exec_ansi.css">
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../../css/mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sleap_io.io.dlc" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="sleap-io documentation" class="md-header__button md-logo" aria-label="sleap-io documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/sleap-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            sleap-io documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              dlc
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/talmolab/sleap-io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="sleap-io documentation" class="md-nav__button md-logo" aria-label="sleap-io documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/sleap-logo.png" alt="logo">
+
+    </a>
+    sleap-io documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/talmolab/sleap-io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading to 0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/talmolab/sleap-io/releases" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../remote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../codecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codecs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../merging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../transforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cropping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual cropping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../model/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/poses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/centroids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centroids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/boxes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/rois/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ROIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embeddings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/category/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../model/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../formats/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLP Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/nwb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NWB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/analysis_h5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis HDF5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/dlc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/coco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/tiff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TIFF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/ultralytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ultralytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GeoJSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../formats/trackmate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TrackMate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sleap_io
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1" id="__nav_7_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    sleap_io
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../codecs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    codecs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1_1" id="__nav_7_4_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_7_4_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    codecs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codecs/dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codecs/dictionary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codecs/numpy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    io
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1_2" id="__nav_7_4_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_7_4_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_4_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    io
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../_gdrive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _gdrive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../_remote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _remote
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../_slp_inspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _slp_inspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alphatracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    alphatracker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis_h5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    analysis_h5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    coco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    csv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dlc
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dlc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dlc
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dlc">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.is_dlc_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_dlc_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc_project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc_project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc_splits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc_splits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../format_defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_defaults
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    geojson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    jabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labelstudio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    labelstudio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    leap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    main
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nwb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nwb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nwb_annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nwb_annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nwb_predictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nwb_predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    seq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    skeleton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    slp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slp_lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    slp_lazy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tiff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tiff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trackmate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    trackmate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ultralytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ultralytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    video_reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    video_writing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../model/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    model
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1_3" id="__nav_7_4_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_7_4_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/bbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/category/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    category
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/centroid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    centroid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    embedding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/event/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    event
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    instance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/label_image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    label_image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/labeled_frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    labeled_frame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/labels_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    labels_set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/mask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mask
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/record_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    record_metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/roi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    skeleton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../rendering/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rendering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1_4" id="__nav_7_4_1_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_7_4_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    rendering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rendering/callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rendering/colors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    colors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rendering/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rendering/overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rendering/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_1_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../transform/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    transform
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_4_1_5" id="__nav_7_4_1_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_7_4_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    transform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transform/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transform/frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    frame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transform/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transform/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    version
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dlc
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dlc">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.is_dlc_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_dlc_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc_project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc_project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sleap_io.io.dlc.load_dlc_splits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_dlc_splits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>dlc</h1>
+
+<div class="md-source-file"><a href="../dlc.md" title="View markdown source" class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11M13 9V3.5L18.5 9H13Z"/></svg></a></div>
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="sleap_io.io.dlc" class="doc doc-heading">
+            <code>sleap_io.io.dlc</code>
+
+
+<a href="#sleap_io.io.dlc" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents first">
+
+        <p>This module handles direct I/O operations for working with DeepLabCut (DLC) files.</p>
+<p>In addition to reading a single DLC annotation CSV (<code>load_dlc</code>), this module can
+import an entire DLC <em>project</em> from its <code>config.yaml</code> (<code>load_dlc_project</code>) and
+recover the train/test splits stored by <code>create_training_dataset</code>
+(<code>load_dlc_splits</code>).</p>
+<p>When a project <code>config.yaml</code> is available, the following extra metadata is
+imported:</p>
+<ul>
+<li><strong>Skeleton edges</strong> from the config <code>skeleton:</code> list (edges referencing
+  bodyparts that were not labeled are dropped with a warning).</li>
+<li><strong>Source videos</strong>: each <code>labeled-data/&lt;video&gt;/</code> image folder is linked back
+  to its original video file (from the config <code>video_sets</code>) via
+  <code>Video.source_video</code>, matched by filename stem.</li>
+</ul>
+<p>DLC's <code>video_sets[...].crop</code> is a <em>virtual</em> read-time crop (an ROI sliced out
+of each full frame by DLC's video reader). When a project uses cropping, the
+<code>labeled-data</code> images are the cropped region and labels are in cropped-frame
+coordinates, while the original <code>source_video</code> is the full, <em>uncropped</em> video
+-- so labels are offset from the source video by the crop origin.</p>
+<p>On import, the crop rect is parsed from <code>video_sets</code> (DLC's width-range-first
+<code>x1, x2, y1, y2</code> is reordered to the sleap rect <code>(x1, y1, x2, y2)</code>) and
+recorded as provenance on the returned <code>Labels</code> under
+<code>provenance["dlc_crops"]</code>, keyed by source-video path. This dict is the
+<em>persistent</em> record of the crop: it round-trips through SLP unchanged. When the
+original source video is available on disk, <code>source_video</code> is set to a
+<code>Video.from_crop</code> view so <code>source_video.crop_rect</code> and
+<code>source_video.to_source_coords</code> work in-memory (the crop on this view is
+in-memory only and is not persisted on the source on SLP save -- the provenance
+dict is the persistent record); otherwise <code>source_video</code> is a closed <code>Video</code>
+(<code>open_backend=False</code>) with no crop.</p>
+<p>The labeled-data <code>Video</code> itself is left <em>uncropped</em> (the <code>labeled-data</code> PNGs
+are already the cropped region) and labels remain verbatim in cropped-frame
+coordinates -- no offset is applied to points. Identity crops at origin
+<code>(0, 0)</code> (the DLC default / no-op) are not recorded. To map labels into the
+source frame, use <code>source_video.to_source_coords(...)</code> (or apply a rect from
+<code>provenance["dlc_crops"]</code>), which adds the crop origin.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Functions:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;highlight language-python&quot;&gt;&lt;span class=&quot;n&quot;&gt;is_dlc_file&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;filename&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;/code&gt; (&lt;code&gt;sleap_io.io.dlc.is_dlc_file&lt;/code&gt;)" href="#sleap_io.io.dlc.is_dlc_file">is_dlc_file</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Check if file is a DLC CSV file.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;highlight language-python&quot;&gt;&lt;span class=&quot;n&quot;&gt;load_dlc&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;filename&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;video_search_paths&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;config&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;kwargs&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;/code&gt; (&lt;code&gt;sleap_io.io.dlc.load_dlc&lt;/code&gt;)" href="#sleap_io.io.dlc.load_dlc">load_dlc</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Load DeepLabCut annotations from a CSV file.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;highlight language-python&quot;&gt;&lt;span class=&quot;n&quot;&gt;load_dlc_project&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;config&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;video_search_paths&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;kwargs&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;/code&gt; (&lt;code&gt;sleap_io.io.dlc.load_dlc_project&lt;/code&gt;)" href="#sleap_io.io.dlc.load_dlc_project">load_dlc_project</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Load an entire DeepLabCut project from its <code>config.yaml</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;highlight language-python&quot;&gt;&lt;span class=&quot;n&quot;&gt;load_dlc_splits&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;config&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;shuffle&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;train_fraction&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;iteration&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;video_search_paths&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;kc&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;kwargs&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;&lt;/code&gt; (&lt;code&gt;sleap_io.io.dlc.load_dlc_splits&lt;/code&gt;)" href="#sleap_io.io.dlc.load_dlc_splits">load_dlc_splits</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Load DeepLabCut train/test splits from a project's Documentation pickle.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="sleap_io.io.dlc.is_dlc_file" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">is_dlc_file</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></code>
+
+<a href="#sleap_io.io.dlc.is_dlc_file" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check if file is a DLC CSV file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>filename</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to file to check.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True if file appears to be a DLC CSV file.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>sleap_io/io/dlc.py</code></summary>
+              <div class="highlight"><pre><span></span><code><a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-62" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-62"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-62"><span class="linenos" data-linenos="62 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">is_dlc_file</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-63" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-63"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-63"><span class="linenos" data-linenos="63 "></span></a><span class="w">    </span><span class="sd">"""Check if file is a DLC CSV file.</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-64" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-64"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-64"><span class="linenos" data-linenos="64 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-65" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-65"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-65"><span class="linenos" data-linenos="65 "></span></a><span class="sd">    Args:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-66" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-66"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-66"><span class="linenos" data-linenos="66 "></span></a><span class="sd">        filename: Path to file to check.</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-67" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-67"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-67"><span class="linenos" data-linenos="67 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-68" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-68"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-68"><span class="linenos" data-linenos="68 "></span></a><span class="sd">    Returns:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-69" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-69"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-69"><span class="linenos" data-linenos="69 "></span></a><span class="sd">        True if file appears to be a DLC CSV file.</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-70" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-70"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-70"><span class="linenos" data-linenos="70 "></span></a><span class="sd">    """</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-71" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-71"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-71"><span class="linenos" data-linenos="71 "></span></a>    <span class="k">try</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-72" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-72"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-72"><span class="linenos" data-linenos="72 "></span></a>        <span class="c1"># Read first few lines as raw text to check for DLC structure</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-73" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-73"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-73"><span class="linenos" data-linenos="73 "></span></a>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-74" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-74"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-74"><span class="linenos" data-linenos="74 "></span></a>            <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-75" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-75"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-75"><span class="linenos" data-linenos="75 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-76" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-76"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-76"><span class="linenos" data-linenos="76 "></span></a>        <span class="c1"># Join all lines to search for DLC patterns</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-77" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-77"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-77"><span class="linenos" data-linenos="77 "></span></a>        <span class="n">content</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-78" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-78"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-78"><span class="linenos" data-linenos="78 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-79" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-79"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-79"><span class="linenos" data-linenos="79 "></span></a>        <span class="c1"># Check for DLC's characteristic patterns</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-80" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-80"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-80"><span class="linenos" data-linenos="80 "></span></a>        <span class="n">has_scorer</span> <span class="o">=</span> <span class="s2">"scorer"</span> <span class="ow">in</span> <span class="n">content</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-81" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-81"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-81"><span class="linenos" data-linenos="81 "></span></a>        <span class="n">has_coords</span> <span class="o">=</span> <span class="s2">"coords"</span> <span class="ow">in</span> <span class="n">content</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-82" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-82"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-82"><span class="linenos" data-linenos="82 "></span></a>        <span class="n">has_xy</span> <span class="o">=</span> <span class="s2">"x"</span> <span class="ow">in</span> <span class="n">content</span> <span class="ow">and</span> <span class="s2">"y"</span> <span class="ow">in</span> <span class="n">content</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-83" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-83"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-83"><span class="linenos" data-linenos="83 "></span></a>        <span class="n">has_bodyparts</span> <span class="o">=</span> <span class="s2">"bodyparts"</span> <span class="ow">in</span> <span class="n">content</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-84" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-84"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-84"><span class="linenos" data-linenos="84 "></span></a>            <span class="n">part</span> <span class="ow">in</span> <span class="n">content</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"animal"</span><span class="p">,</span> <span class="s2">"individual"</span><span class="p">]</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-85" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-85"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-85"><span class="linenos" data-linenos="85 "></span></a>        <span class="p">)</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-86" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-86"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-86"><span class="linenos" data-linenos="86 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-87" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-87"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-87"><span class="linenos" data-linenos="87 "></span></a>        <span class="k">return</span> <span class="n">has_scorer</span> <span class="ow">and</span> <span class="n">has_coords</span> <span class="ow">and</span> <span class="n">has_xy</span> <span class="ow">and</span> <span class="n">has_bodyparts</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-88" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-88"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-88"><span class="linenos" data-linenos="88 "></span></a>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-89" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-89"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-89"><span class="linenos" data-linenos="89 "></span></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-90" name="sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-90"></a><a href="#sleap_io.io.dlc.is_dlc_file--source--__codelineno-0-90"><span class="linenos" data-linenos="90 "></span></a>        <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="sleap_io.io.dlc.load_dlc" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_dlc</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">video_search_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+<a href="#sleap_io.io.dlc.load_dlc" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load DeepLabCut annotations from a CSV file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>filename</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to DLC CSV file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>video_search_paths</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span> | <span title="pathlib.Path">Path</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of paths to search for video files.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span> | <span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to a DLC project <code>config.yaml</code>. When provided (or
+auto-discovered), skeleton edges and source-video links are imported
+in addition to the pose annotations. Pass <code>None</code> (the default) to
+auto-discover <code>config.yaml</code> by walking up from the CSV, an explicit
+path to force a specific config, or <code>False</code> to disable config use
+entirely (strict legacy output).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Additional arguments (unused).</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;Labels&lt;/code&gt; (&lt;code&gt;sleap_io.model.labels.Labels&lt;/code&gt;)" href="../../model/labels/#sleap_io.model.labels.Labels">Labels</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Labels object with loaded data.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>When a config is found, the returned <code>Labels</code> gains skeleton edges and
+per-video <code>Video.source_video</code> links that were previously absent. Pass
+<code>config=False</code> to reproduce the legacy config-free output.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>sleap_io/io/dlc.py</code></summary>
+              <div class="highlight"><pre><span></span><code><a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-449" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-449"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-449"><span class="linenos" data-linenos="449 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">load_dlc</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-450" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-450"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-450"><span class="linenos" data-linenos="450 "></span></a>    <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-451" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-451"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-451"><span class="linenos" data-linenos="451 "></span></a>    <span class="n">video_search_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-452" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-452"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-452"><span class="linenos" data-linenos="452 "></span></a>    <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-453" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-453"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-453"><span class="linenos" data-linenos="453 "></span></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-454" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-454"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-454"><span class="linenos" data-linenos="454 "></span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Labels</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-455" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-455"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-455"><span class="linenos" data-linenos="455 "></span></a><span class="w">    </span><span class="sd">"""Load DeepLabCut annotations from a CSV file.</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-456" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-456"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-456"><span class="linenos" data-linenos="456 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-457" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-457"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-457"><span class="linenos" data-linenos="457 "></span></a><span class="sd">    Args:</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-458" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-458"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-458"><span class="linenos" data-linenos="458 "></span></a><span class="sd">        filename: Path to DLC CSV file.</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-459" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-459"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-459"><span class="linenos" data-linenos="459 "></span></a><span class="sd">        video_search_paths: List of paths to search for video files.</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-460" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-460"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-460"><span class="linenos" data-linenos="460 "></span></a><span class="sd">        config: Path to a DLC project ``config.yaml``. When provided (or</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-461" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-461"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-461"><span class="linenos" data-linenos="461 "></span></a><span class="sd">            auto-discovered), skeleton edges and source-video links are imported</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-462" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-462"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-462"><span class="linenos" data-linenos="462 "></span></a><span class="sd">            in addition to the pose annotations. Pass `None` (the default) to</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-463" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-463"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-463"><span class="linenos" data-linenos="463 "></span></a><span class="sd">            auto-discover ``config.yaml`` by walking up from the CSV, an explicit</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-464" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-464"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-464"><span class="linenos" data-linenos="464 "></span></a><span class="sd">            path to force a specific config, or `False` to disable config use</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-465" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-465"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-465"><span class="linenos" data-linenos="465 "></span></a><span class="sd">            entirely (strict legacy output).</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-466" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-466"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-466"><span class="linenos" data-linenos="466 "></span></a><span class="sd">        **kwargs: Additional arguments (unused).</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-467" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-467"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-467"><span class="linenos" data-linenos="467 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-468" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-468"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-468"><span class="linenos" data-linenos="468 "></span></a><span class="sd">    Returns:</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-469" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-469"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-469"><span class="linenos" data-linenos="469 "></span></a><span class="sd">        Labels object with loaded data.</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-470" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-470"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-470"><span class="linenos" data-linenos="470 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-471" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-471"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-471"><span class="linenos" data-linenos="471 "></span></a><span class="sd">    Notes:</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-472" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-472"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-472"><span class="linenos" data-linenos="472 "></span></a><span class="sd">        When a config is found, the returned `Labels` gains skeleton edges and</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-473" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-473"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-473"><span class="linenos" data-linenos="473 "></span></a><span class="sd">        per-video `Video.source_video` links that were previously absent. Pass</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-474" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-474"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-474"><span class="linenos" data-linenos="474 "></span></a><span class="sd">        ``config=False`` to reproduce the legacy config-free output.</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-475" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-475"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-475"><span class="linenos" data-linenos="475 "></span></a><span class="sd">    """</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-476" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-476"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-476"><span class="linenos" data-linenos="476 "></span></a>    <span class="n">cfg</span> <span class="o">=</span> <span class="n">_resolve_config</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc--source--__codelineno-0-477" name="sleap_io.io.dlc.load_dlc--source--__codelineno-0-477"></a><a href="#sleap_io.io.dlc.load_dlc--source--__codelineno-0-477"><span class="linenos" data-linenos="477 "></span></a>    <span class="k">return</span> <span class="n">_load_dlc_csv</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span> <span class="n">video_search_paths</span><span class="o">=</span><span class="n">video_search_paths</span><span class="p">)</span>
+</code></pre></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="sleap_io.io.dlc.load_dlc_project" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_dlc_project</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">video_search_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+<a href="#sleap_io.io.dlc.load_dlc_project" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load an entire DeepLabCut project from its <code>config.yaml</code>.</p>
+<p>All <code>labeled-data/&lt;video&gt;/</code> folders are loaded and merged into a single
+<code>Labels</code> object that shares one <code>Skeleton</code> (with edges from the config) and
+one set of <code>Track</code>s. Each per-video <code>Video</code> is linked back to its original
+video file via <code>Video.source_video</code> when available.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to a DLC project <code>config.yaml</code>, or to a project directory
+containing one.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>video_search_paths</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span> | <span title="pathlib.Path">Path</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional paths to search for original video files.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Additional loader keyword arguments forwarded by <code>load_file</code>
+(e.g. <code>open_videos</code>, <code>lazy</code>). These are accepted but ignored
+because DLC projects reference per-image folders rather than openable
+video files.</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;Labels&lt;/code&gt; (&lt;code&gt;sleap_io.model.labels.Labels&lt;/code&gt;)" href="../../model/labels/#sleap_io.model.labels.Labels">Labels</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A <code>Labels</code> object with frames from every labeled video in the project.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the config cannot be read or no annotation CSVs are found.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>The returned <code>Labels</code> records DLC provenance under the keys
+<code>"dlc_project"</code>, <code>"dlc_scorer"</code> and <code>"dlc_task"</code>.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>sleap_io/io/dlc.py</code></summary>
+              <div class="highlight"><pre><span></span><code><a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-689" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-689"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-689"><span class="linenos" data-linenos="689 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">load_dlc_project</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-690" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-690"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-690"><span class="linenos" data-linenos="690 "></span></a>    <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-691" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-691"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-691"><span class="linenos" data-linenos="691 "></span></a>    <span class="n">video_search_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-692" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-692"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-692"><span class="linenos" data-linenos="692 "></span></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-693" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-693"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-693"><span class="linenos" data-linenos="693 "></span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Labels</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-694" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-694"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-694"><span class="linenos" data-linenos="694 "></span></a><span class="w">    </span><span class="sd">"""Load an entire DeepLabCut project from its ``config.yaml``.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-695" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-695"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-695"><span class="linenos" data-linenos="695 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-696" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-696"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-696"><span class="linenos" data-linenos="696 "></span></a><span class="sd">    All ``labeled-data/&lt;video&gt;/`` folders are loaded and merged into a single</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-697" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-697"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-697"><span class="linenos" data-linenos="697 "></span></a><span class="sd">    `Labels` object that shares one `Skeleton` (with edges from the config) and</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-698" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-698"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-698"><span class="linenos" data-linenos="698 "></span></a><span class="sd">    one set of `Track`s. Each per-video `Video` is linked back to its original</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-699" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-699"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-699"><span class="linenos" data-linenos="699 "></span></a><span class="sd">    video file via `Video.source_video` when available.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-700" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-700"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-700"><span class="linenos" data-linenos="700 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-701" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-701"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-701"><span class="linenos" data-linenos="701 "></span></a><span class="sd">    Args:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-702" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-702"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-702"><span class="linenos" data-linenos="702 "></span></a><span class="sd">        config: Path to a DLC project ``config.yaml``, or to a project directory</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-703" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-703"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-703"><span class="linenos" data-linenos="703 "></span></a><span class="sd">            containing one.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-704" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-704"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-704"><span class="linenos" data-linenos="704 "></span></a><span class="sd">        video_search_paths: Optional paths to search for original video files.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-705" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-705"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-705"><span class="linenos" data-linenos="705 "></span></a><span class="sd">        **kwargs: Additional loader keyword arguments forwarded by `load_file`</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-706" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-706"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-706"><span class="linenos" data-linenos="706 "></span></a><span class="sd">            (e.g. ``open_videos``, ``lazy``). These are accepted but ignored</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-707" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-707"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-707"><span class="linenos" data-linenos="707 "></span></a><span class="sd">            because DLC projects reference per-image folders rather than openable</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-708" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-708"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-708"><span class="linenos" data-linenos="708 "></span></a><span class="sd">            video files.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-709" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-709"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-709"><span class="linenos" data-linenos="709 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-710" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-710"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-710"><span class="linenos" data-linenos="710 "></span></a><span class="sd">    Returns:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-711" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-711"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-711"><span class="linenos" data-linenos="711 "></span></a><span class="sd">        A `Labels` object with frames from every labeled video in the project.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-712" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-712"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-712"><span class="linenos" data-linenos="712 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-713" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-713"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-713"><span class="linenos" data-linenos="713 "></span></a><span class="sd">    Raises:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-714" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-714"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-714"><span class="linenos" data-linenos="714 "></span></a><span class="sd">        ValueError: If the config cannot be read or no annotation CSVs are found.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-715" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-715"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-715"><span class="linenos" data-linenos="715 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-716" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-716"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-716"><span class="linenos" data-linenos="716 "></span></a><span class="sd">    Notes:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-717" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-717"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-717"><span class="linenos" data-linenos="717 "></span></a><span class="sd">        The returned `Labels` records DLC provenance under the keys</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-718" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-718"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-718"><span class="linenos" data-linenos="718 "></span></a><span class="sd">        ``"dlc_project"``, ``"dlc_scorer"`` and ``"dlc_task"``.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-719" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-719"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-719"><span class="linenos" data-linenos="719 "></span></a><span class="sd">    """</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-720" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-720"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-720"><span class="linenos" data-linenos="720 "></span></a>    <span class="n">config_path</span> <span class="o">=</span> <span class="n">_resolve_project_config_path</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-721" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-721"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-721"><span class="linenos" data-linenos="721 "></span></a>    <span class="n">cfg</span> <span class="o">=</span> <span class="n">_read_dlc_config</span><span class="p">(</span><span class="n">config_path</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-722" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-722"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-722"><span class="linenos" data-linenos="722 "></span></a>    <span class="k">if</span> <span class="n">cfg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-723" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-723"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-723"><span class="linenos" data-linenos="723 "></span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not read DLC config: </span><span class="si">{</span><span class="n">config_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-724" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-724"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-724"><span class="linenos" data-linenos="724 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-725" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-725"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-725"><span class="linenos" data-linenos="725 "></span></a>    <span class="n">project_dir</span> <span class="o">=</span> <span class="n">config_path</span><span class="o">.</span><span class="n">parent</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-726" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-726"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-726"><span class="linenos" data-linenos="726 "></span></a>    <span class="n">scorer</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scorer"</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-727" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-727"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-727"><span class="linenos" data-linenos="727 "></span></a>    <span class="n">folders</span> <span class="o">=</span> <span class="n">_find_project_csvs</span><span class="p">(</span><span class="n">project_dir</span><span class="p">,</span> <span class="n">scorer</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-728" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-728"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-728"><span class="linenos" data-linenos="728 "></span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">folders</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-729" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-729"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-729"><span class="linenos" data-linenos="729 "></span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-730" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-730"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-730"><span class="linenos" data-linenos="730 "></span></a>            <span class="sa">f</span><span class="s2">"No DLC annotation CSVs found under </span><span class="si">{</span><span class="n">project_dir</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s1">'labeled-data'</span><span class="si">}</span><span class="s2">"</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-731" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-731"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-731"><span class="linenos" data-linenos="731 "></span></a>        <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-732" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-732"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-732"><span class="linenos" data-linenos="732 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-733" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-733"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-733"><span class="linenos" data-linenos="733 "></span></a>    <span class="c1"># Build a single shared skeleton and track list across all videos so that</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-734" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-734"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-734"><span class="linenos" data-linenos="734 "></span></a>    <span class="c1"># every instance references the same objects (one skeleton, deduped tracks).</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-735" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-735"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-735"><span class="linenos" data-linenos="735 "></span></a>    <span class="n">node_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-736" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-736"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-736"><span class="linenos" data-linenos="736 "></span></a>    <span class="n">track_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-737" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-737"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-737"><span class="linenos" data-linenos="737 "></span></a>    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">csv</span> <span class="ow">in</span> <span class="n">folders</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-738" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-738"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-738"><span class="linenos" data-linenos="738 "></span></a>        <span class="n">df</span><span class="p">,</span> <span class="n">is_multianimal</span> <span class="o">=</span> <span class="n">_read_dlc_dataframe</span><span class="p">(</span><span class="n">csv</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-739" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-739"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-739"><span class="linenos" data-linenos="739 "></span></a>        <span class="k">if</span> <span class="n">is_multianimal</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-740" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-740"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-740"><span class="linenos" data-linenos="740 "></span></a>            <span class="n">folder_skeleton</span><span class="p">,</span> <span class="n">folder_tracks</span> <span class="o">=</span> <span class="n">_parse_multi_animal_structure</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-741" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-741"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-741"><span class="linenos" data-linenos="741 "></span></a>            <span class="k">for</span> <span class="n">track</span> <span class="ow">in</span> <span class="n">folder_tracks</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-742" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-742"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-742"><span class="linenos" data-linenos="742 "></span></a>                <span class="k">if</span> <span class="n">track</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">track_names</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-743" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-743"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-743"><span class="linenos" data-linenos="743 "></span></a>                    <span class="n">track_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">track</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-744" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-744"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-744"><span class="linenos" data-linenos="744 "></span></a>        <span class="k">else</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-745" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-745"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-745"><span class="linenos" data-linenos="745 "></span></a>            <span class="n">folder_skeleton</span> <span class="o">=</span> <span class="n">_parse_single_animal_structure</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-746" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-746"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-746"><span class="linenos" data-linenos="746 "></span></a>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">folder_skeleton</span><span class="o">.</span><span class="n">node_names</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-747" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-747"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-747"><span class="linenos" data-linenos="747 "></span></a>            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">node_names</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-748" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-748"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-748"><span class="linenos" data-linenos="748 "></span></a>                <span class="n">node_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-749" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-749"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-749"><span class="linenos" data-linenos="749 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-750" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-750"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-750"><span class="linenos" data-linenos="750 "></span></a>    <span class="n">shared_skeleton</span> <span class="o">=</span> <span class="n">Skeleton</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="p">[</span><span class="n">Node</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">node_names</span><span class="p">))])</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-751" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-751"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-751"><span class="linenos" data-linenos="751 "></span></a>    <span class="n">_attach_config_skeleton</span><span class="p">(</span><span class="n">shared_skeleton</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-752" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-752"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-752"><span class="linenos" data-linenos="752 "></span></a>    <span class="n">shared_tracks</span> <span class="o">=</span> <span class="p">[</span><span class="n">Track</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">track_names</span><span class="p">]</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-753" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-753"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-753"><span class="linenos" data-linenos="753 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-754" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-754"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-754"><span class="linenos" data-linenos="754 "></span></a>    <span class="c1"># Load each folder using the shared skeleton/tracks and collect the frames.</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-755" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-755"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-755"><span class="linenos" data-linenos="755 "></span></a>    <span class="n">all_frames</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">LabeledFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-756" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-756"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-756"><span class="linenos" data-linenos="756 "></span></a>    <span class="n">videos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Video</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-757" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-757"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-757"><span class="linenos" data-linenos="757 "></span></a>    <span class="n">dlc_crops</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-758" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-758"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-758"><span class="linenos" data-linenos="758 "></span></a>    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">csv</span> <span class="ow">in</span> <span class="n">folders</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-759" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-759"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-759"><span class="linenos" data-linenos="759 "></span></a>        <span class="n">folder_labels</span> <span class="o">=</span> <span class="n">_load_dlc_csv</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-760" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-760"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-760"><span class="linenos" data-linenos="760 "></span></a>            <span class="n">csv</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-761" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-761"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-761"><span class="linenos" data-linenos="761 "></span></a>            <span class="n">config</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-762" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-762"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-762"><span class="linenos" data-linenos="762 "></span></a>            <span class="n">video_search_paths</span><span class="o">=</span><span class="n">video_search_paths</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-763" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-763"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-763"><span class="linenos" data-linenos="763 "></span></a>            <span class="n">skeleton</span><span class="o">=</span><span class="n">shared_skeleton</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-764" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-764"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-764"><span class="linenos" data-linenos="764 "></span></a>            <span class="n">tracks</span><span class="o">=</span><span class="n">shared_tracks</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-765" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-765"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-765"><span class="linenos" data-linenos="765 "></span></a>        <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-766" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-766"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-766"><span class="linenos" data-linenos="766 "></span></a>        <span class="n">all_frames</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">folder_labels</span><span class="o">.</span><span class="n">labeled_frames</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-767" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-767"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-767"><span class="linenos" data-linenos="767 "></span></a>        <span class="n">videos</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">folder_labels</span><span class="o">.</span><span class="n">videos</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-768" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-768"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-768"><span class="linenos" data-linenos="768 "></span></a>        <span class="n">dlc_crops</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">folder_labels</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dlc_crops"</span><span class="p">,</span> <span class="p">{}))</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-769" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-769"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-769"><span class="linenos" data-linenos="769 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-770" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-770"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-770"><span class="linenos" data-linenos="770 "></span></a>    <span class="n">labels</span> <span class="o">=</span> <span class="n">Labels</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-771" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-771"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-771"><span class="linenos" data-linenos="771 "></span></a>        <span class="n">labeled_frames</span><span class="o">=</span><span class="n">all_frames</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-772" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-772"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-772"><span class="linenos" data-linenos="772 "></span></a>        <span class="n">videos</span><span class="o">=</span><span class="n">videos</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-773" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-773"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-773"><span class="linenos" data-linenos="773 "></span></a>        <span class="n">tracks</span><span class="o">=</span><span class="n">shared_tracks</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-774" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-774"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-774"><span class="linenos" data-linenos="774 "></span></a>        <span class="n">skeletons</span><span class="o">=</span><span class="p">[</span><span class="n">shared_skeleton</span><span class="p">]</span> <span class="k">if</span> <span class="n">shared_skeleton</span><span class="o">.</span><span class="n">nodes</span> <span class="k">else</span> <span class="p">[],</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-775" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-775"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-775"><span class="linenos" data-linenos="775 "></span></a>    <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-776" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-776"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-776"><span class="linenos" data-linenos="776 "></span></a>    <span class="n">labels</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-777" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-777"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-777"><span class="linenos" data-linenos="777 "></span></a>        <span class="p">{</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-778" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-778"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-778"><span class="linenos" data-linenos="778 "></span></a>            <span class="s2">"dlc_project"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">config_path</span><span class="p">),</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-779" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-779"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-779"><span class="linenos" data-linenos="779 "></span></a>            <span class="s2">"dlc_scorer"</span><span class="p">:</span> <span class="n">scorer</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-780" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-780"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-780"><span class="linenos" data-linenos="780 "></span></a>            <span class="s2">"dlc_task"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Task"</span><span class="p">),</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-781" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-781"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-781"><span class="linenos" data-linenos="781 "></span></a>        <span class="p">}</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-782" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-782"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-782"><span class="linenos" data-linenos="782 "></span></a>    <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-783" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-783"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-783"><span class="linenos" data-linenos="783 "></span></a>    <span class="k">if</span> <span class="n">dlc_crops</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-784" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-784"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-784"><span class="linenos" data-linenos="784 "></span></a>        <span class="n">labels</span><span class="o">.</span><span class="n">provenance</span><span class="p">[</span><span class="s2">"dlc_crops"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dlc_crops</span>
+<a id="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-785" name="sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-785"></a><a href="#sleap_io.io.dlc.load_dlc_project--source--__codelineno-0-785"><span class="linenos" data-linenos="785 "></span></a>    <span class="k">return</span> <span class="n">labels</span>
+</code></pre></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="sleap_io.io.dlc.load_dlc_splits" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_dlc_splits</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">train_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">iteration</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">video_search_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+<a href="#sleap_io.io.dlc.load_dlc_splits" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load DeepLabCut train/test splits from a project's Documentation pickle.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to a DLC project <code>config.yaml</code> (or its project directory).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>shuffle</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The shuffle index to load. Required if the project has more than
+one shuffle.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>train_fraction</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The training fraction to load (e.g. <code>0.95</code>). Required
+if the project has more than one training fraction.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>iteration</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The project iteration. Defaults to <code>cfg['iteration']</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>video_search_paths</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span> | <span title="pathlib.Path">Path</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional paths to search for original video files.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Additional loader keyword arguments forwarded by <code>load_file</code>
+(e.g. <code>open_videos</code>, <code>lazy</code>). These are accepted but ignored
+because DLC projects reference per-image folders rather than openable
+video files.</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;LabelsSet&lt;/code&gt; (&lt;code&gt;sleap_io.model.labels_set.LabelsSet&lt;/code&gt;)" href="../../model/labels_set/#sleap_io.model.labels_set.LabelsSet">LabelsSet</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A <code>LabelsSet</code> with <code>"train"</code> and <code>"test"</code> keys, each a <code>Labels</code>
+containing the frames assigned to that split.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If no matching Documentation pickle exists.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the config cannot be read or the split selection is
+ambiguous.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>Splits require the labeled images to be present on disk so that each
+merged frame maps to a loaded <code>LabeledFrame</code>. If the images are missing,
+the returned splits are empty and a warning is emitted. DLC stores split
+membership as positional indices into a globally, lexicographically sorted
+merge of all per-video annotations; this function reconstructs that order.
+For non-zero-padded filenames, a warning is emitted because lexicographic
+and numeric orderings diverge.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>sleap_io/io/dlc.py</code></summary>
+              <div class="highlight"><pre><span></span><code><a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1015" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1015"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1015"><span class="linenos" data-linenos="1015 "></span></a><span class="k">def</span><span class="w"> </span><span class="nf">load_dlc_splits</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1016" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1016"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1016"><span class="linenos" data-linenos="1016 "></span></a>    <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1017" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1017"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1017"><span class="linenos" data-linenos="1017 "></span></a>    <span class="n">shuffle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1018" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1018"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1018"><span class="linenos" data-linenos="1018 "></span></a>    <span class="n">train_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1019" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1019"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1019"><span class="linenos" data-linenos="1019 "></span></a>    <span class="n">iteration</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1020" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1020"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1020"><span class="linenos" data-linenos="1020 "></span></a>    <span class="n">video_search_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1021" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1021"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1021"><span class="linenos" data-linenos="1021 "></span></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1022" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1022"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1022"><span class="linenos" data-linenos="1022 "></span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabelsSet</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1023" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1023"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1023"><span class="linenos" data-linenos="1023 "></span></a><span class="w">    </span><span class="sd">"""Load DeepLabCut train/test splits from a project's Documentation pickle.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1024" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1024"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1024"><span class="linenos" data-linenos="1024 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1025" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1025"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1025"><span class="linenos" data-linenos="1025 "></span></a><span class="sd">    Args:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1026" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1026"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1026"><span class="linenos" data-linenos="1026 "></span></a><span class="sd">        config: Path to a DLC project ``config.yaml`` (or its project directory).</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1027" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1027"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1027"><span class="linenos" data-linenos="1027 "></span></a><span class="sd">        shuffle: The shuffle index to load. Required if the project has more than</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1028" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1028"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1028"><span class="linenos" data-linenos="1028 "></span></a><span class="sd">            one shuffle.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1029" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1029"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1029"><span class="linenos" data-linenos="1029 "></span></a><span class="sd">        train_fraction: The training fraction to load (e.g. ``0.95``). Required</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1030" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1030"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1030"><span class="linenos" data-linenos="1030 "></span></a><span class="sd">            if the project has more than one training fraction.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1031" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1031"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1031"><span class="linenos" data-linenos="1031 "></span></a><span class="sd">        iteration: The project iteration. Defaults to ``cfg['iteration']``.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1032" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1032"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1032"><span class="linenos" data-linenos="1032 "></span></a><span class="sd">        video_search_paths: Optional paths to search for original video files.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1033" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1033"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1033"><span class="linenos" data-linenos="1033 "></span></a><span class="sd">        **kwargs: Additional loader keyword arguments forwarded by `load_file`</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1034" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1034"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1034"><span class="linenos" data-linenos="1034 "></span></a><span class="sd">            (e.g. ``open_videos``, ``lazy``). These are accepted but ignored</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1035" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1035"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1035"><span class="linenos" data-linenos="1035 "></span></a><span class="sd">            because DLC projects reference per-image folders rather than openable</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1036" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1036"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1036"><span class="linenos" data-linenos="1036 "></span></a><span class="sd">            video files.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1037" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1037"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1037"><span class="linenos" data-linenos="1037 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1038" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1038"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1038"><span class="linenos" data-linenos="1038 "></span></a><span class="sd">    Returns:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1039" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1039"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1039"><span class="linenos" data-linenos="1039 "></span></a><span class="sd">        A `LabelsSet` with ``"train"`` and ``"test"`` keys, each a `Labels`</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1040" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1040"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1040"><span class="linenos" data-linenos="1040 "></span></a><span class="sd">        containing the frames assigned to that split.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1041" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1041"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1041"><span class="linenos" data-linenos="1041 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1042" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1042"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1042"><span class="linenos" data-linenos="1042 "></span></a><span class="sd">    Raises:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1043" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1043"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1043"><span class="linenos" data-linenos="1043 "></span></a><span class="sd">        FileNotFoundError: If no matching Documentation pickle exists.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1044" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1044"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1044"><span class="linenos" data-linenos="1044 "></span></a><span class="sd">        ValueError: If the config cannot be read or the split selection is</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1045" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1045"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1045"><span class="linenos" data-linenos="1045 "></span></a><span class="sd">            ambiguous.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1046" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1046"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1046"><span class="linenos" data-linenos="1046 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1047" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1047"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1047"><span class="linenos" data-linenos="1047 "></span></a><span class="sd">    Notes:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1048" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1048"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1048"><span class="linenos" data-linenos="1048 "></span></a><span class="sd">        Splits require the labeled images to be present on disk so that each</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1049" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1049"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1049"><span class="linenos" data-linenos="1049 "></span></a><span class="sd">        merged frame maps to a loaded `LabeledFrame`. If the images are missing,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1050" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1050"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1050"><span class="linenos" data-linenos="1050 "></span></a><span class="sd">        the returned splits are empty and a warning is emitted. DLC stores split</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1051" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1051"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1051"><span class="linenos" data-linenos="1051 "></span></a><span class="sd">        membership as positional indices into a globally, lexicographically sorted</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1052" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1052"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1052"><span class="linenos" data-linenos="1052 "></span></a><span class="sd">        merge of all per-video annotations; this function reconstructs that order.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1053" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1053"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1053"><span class="linenos" data-linenos="1053 "></span></a><span class="sd">        For non-zero-padded filenames, a warning is emitted because lexicographic</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1054" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1054"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1054"><span class="linenos" data-linenos="1054 "></span></a><span class="sd">        and numeric orderings diverge.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1055" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1055"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1055"><span class="linenos" data-linenos="1055 "></span></a><span class="sd">    """</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1056" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1056"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1056"><span class="linenos" data-linenos="1056 "></span></a>    <span class="n">config_path</span> <span class="o">=</span> <span class="n">_resolve_project_config_path</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1057" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1057"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1057"><span class="linenos" data-linenos="1057 "></span></a>    <span class="n">cfg</span> <span class="o">=</span> <span class="n">_read_dlc_config</span><span class="p">(</span><span class="n">config_path</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1058" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1058"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1058"><span class="linenos" data-linenos="1058 "></span></a>    <span class="k">if</span> <span class="n">cfg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1059" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1059"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1059"><span class="linenos" data-linenos="1059 "></span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not read DLC config: </span><span class="si">{</span><span class="n">config_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1060" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1060"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1060"><span class="linenos" data-linenos="1060 "></span></a>    <span class="n">project_dir</span> <span class="o">=</span> <span class="n">config_path</span><span class="o">.</span><span class="n">parent</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1061" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1061"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1061"><span class="linenos" data-linenos="1061 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1062" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1062"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1062"><span class="linenos" data-linenos="1062 "></span></a>    <span class="c1"># Load the full project, then partition its frames into train/test.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1063" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1063"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1063"><span class="linenos" data-linenos="1063 "></span></a>    <span class="n">labels</span> <span class="o">=</span> <span class="n">load_dlc_project</span><span class="p">(</span><span class="n">config_path</span><span class="p">,</span> <span class="n">video_search_paths</span><span class="o">=</span><span class="n">video_search_paths</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1064" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1064"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1064"><span class="linenos" data-linenos="1064 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1065" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1065"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1065"><span class="linenos" data-linenos="1065 "></span></a>    <span class="n">merged</span> <span class="o">=</span> <span class="n">_dlc_merged_order</span><span class="p">(</span><span class="n">project_dir</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1066" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1066"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1066"><span class="linenos" data-linenos="1066 "></span></a>    <span class="n">_warn_if_nonlexicographic</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1067" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1067"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1067"><span class="linenos" data-linenos="1067 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1068" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1068"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1068"><span class="linenos" data-linenos="1068 "></span></a>    <span class="c1"># Splits require the labeled images to be present so each merged frame maps to</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1069" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1069"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1069"><span class="linenos" data-linenos="1069 "></span></a>    <span class="c1"># a loaded LabeledFrame. If the merge is non-empty but no frames were loaded,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1070" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1070"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1070"><span class="linenos" data-linenos="1070 "></span></a>    <span class="c1"># the referenced images are missing on disk and both splits would be silently</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1071" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1071"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1071"><span class="linenos" data-linenos="1071 "></span></a>    <span class="c1"># empty; warn so the caller can restore the images or pass search paths.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1072" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1072"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1072"><span class="linenos" data-linenos="1072 "></span></a>    <span class="k">if</span> <span class="n">merged</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">labels</span><span class="o">.</span><span class="n">labeled_frames</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1073" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1073"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1073"><span class="linenos" data-linenos="1073 "></span></a>        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1074" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1074"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1074"><span class="linenos" data-linenos="1074 "></span></a>            <span class="s2">"DLC split import: the project's labeled images were not found on "</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1075" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1075"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1075"><span class="linenos" data-linenos="1075 "></span></a>            <span class="s2">"disk, so no frames could be loaded and the train/test splits will be "</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1076" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1076"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1076"><span class="linenos" data-linenos="1076 "></span></a>            <span class="s2">"empty. Restore the referenced images under 'labeled-data/' (or pass "</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1077" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1077"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1077"><span class="linenos" data-linenos="1077 "></span></a>            <span class="s2">"video_search_paths) and try again."</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1078" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1078"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1078"><span class="linenos" data-linenos="1078 "></span></a>            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1079" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1079"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1079"><span class="linenos" data-linenos="1079 "></span></a>        <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1080" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1080"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1080"><span class="linenos" data-linenos="1080 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1081" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1081"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1081"><span class="linenos" data-linenos="1081 "></span></a>    <span class="n">pickle_path</span> <span class="o">=</span> <span class="n">_select_documentation_pickle</span><span class="p">(</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1082" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1082"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1082"><span class="linenos" data-linenos="1082 "></span></a>        <span class="n">project_dir</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">train_fraction</span><span class="p">,</span> <span class="n">shuffle</span><span class="p">,</span> <span class="n">iteration</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1083" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1083"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1083"><span class="linenos" data-linenos="1083 "></span></a>    <span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1084" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1084"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1084"><span class="linenos" data-linenos="1084 "></span></a>    <span class="n">train_indices</span><span class="p">,</span> <span class="n">test_indices</span> <span class="o">=</span> <span class="n">_read_dlc_split</span><span class="p">(</span><span class="n">pickle_path</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1085" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1085"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1085"><span class="linenos" data-linenos="1085 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1086" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1086"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1086"><span class="linenos" data-linenos="1086 "></span></a>    <span class="c1"># Build a lookup from (folder, filename) -&gt; global LabeledFrame index.</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1087" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1087"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1087"><span class="linenos" data-linenos="1087 "></span></a>    <span class="n">lf_lookup</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1088" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1088"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1088"><span class="linenos" data-linenos="1088 "></span></a>    <span class="k">for</span> <span class="n">global_idx</span><span class="p">,</span> <span class="n">lf</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">labeled_frames</span><span class="p">):</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1089" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1089"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1089"><span class="linenos" data-linenos="1089 "></span></a>        <span class="n">fname</span> <span class="o">=</span> <span class="n">lf</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">filename</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1090" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1090"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1090"><span class="linenos" data-linenos="1090 "></span></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1091" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1091"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1091"><span class="linenos" data-linenos="1091 "></span></a>            <span class="n">fname</span> <span class="o">=</span> <span class="n">fname</span><span class="p">[</span><span class="n">lf</span><span class="o">.</span><span class="n">frame_idx</span><span class="p">]</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1092" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1092"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1092"><span class="linenos" data-linenos="1092 "></span></a>        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">))</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1093" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1093"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1093"><span class="linenos" data-linenos="1093 "></span></a>        <span class="n">lf_lookup</span><span class="p">[(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">global_idx</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1094" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1094"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1094"><span class="linenos" data-linenos="1094 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1095" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1095"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1095"><span class="linenos" data-linenos="1095 "></span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">map_indices</span><span class="p">(</span><span class="n">indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1096" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1096"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1096"><span class="linenos" data-linenos="1096 "></span></a>        <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1097" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1097"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1097"><span class="linenos" data-linenos="1097 "></span></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1098" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1098"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1098"><span class="linenos" data-linenos="1098 "></span></a>            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">):</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1099" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1099"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1099"><span class="linenos" data-linenos="1099 "></span></a>                <span class="n">global_idx</span> <span class="o">=</span> <span class="n">lf_lookup</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">merged</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1100" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1100"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1100"><span class="linenos" data-linenos="1100 "></span></a>                <span class="k">if</span> <span class="n">global_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1101" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1101"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1101"><span class="linenos" data-linenos="1101 "></span></a>                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">global_idx</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1102" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1102"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1102"><span class="linenos" data-linenos="1102 "></span></a>        <span class="k">return</span> <span class="n">out</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1103" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1103"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1103"><span class="linenos" data-linenos="1103 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1104" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1104"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1104"><span class="linenos" data-linenos="1104 "></span></a>    <span class="n">train_global</span> <span class="o">=</span> <span class="n">map_indices</span><span class="p">(</span><span class="n">train_indices</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1105" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1105"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1105"><span class="linenos" data-linenos="1105 "></span></a>    <span class="n">test_global</span> <span class="o">=</span> <span class="n">map_indices</span><span class="p">(</span><span class="n">test_indices</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1106" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1106"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1106"><span class="linenos" data-linenos="1106 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1107" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1107"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1107"><span class="linenos" data-linenos="1107 "></span></a>    <span class="n">train_labels</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">train_global</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1108" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1108"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1108"><span class="linenos" data-linenos="1108 "></span></a>    <span class="n">test_labels</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">test_global</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1109" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1109"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1109"><span class="linenos" data-linenos="1109 "></span></a>
+<a id="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1110" name="sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1110"></a><a href="#sleap_io.io.dlc.load_dlc_splits--source--__codelineno-0-1110"><span class="linenos" data-linenos="1110 "></span></a>    <span class="k">return</span> <span class="n">LabelsSet</span><span class="p">({</span><span class="s2">"train"</span><span class="p">:</span> <span class="n">train_labels</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">:</span> <span class="n">test_labels</span><span class="p">})</span>
+</code></pre></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2022 - 2026 Talmo Lab
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/talmolab" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/talmop" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "toc.follow", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tooltips", "content.code.select", "content.footnote.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/_markdown_exec_pyodide.js"></script>
+      
+        <script src="../../../../js/toc-code-style.js"></script>
+      
+        <script src="../../../../js/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
