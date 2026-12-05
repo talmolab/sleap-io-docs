@@ -4574,12 +4574,12 @@ extra). Install the group separately with <code>pip install --group dev</code>.<
 <tr>
 <td><code>opencv</code></td>
 <td><code>opencv-python</code></td>
-<td>Fast video backend; the default when <code>pyav</code> is not installed</td>
+<td>Fast video backend; the default when installed</td>
 </tr>
 <tr>
 <td><code>pyav</code></td>
 <td><code>av</code></td>
-<td>Fastest video backend and the default when installed; required for loading remote media video over <code>http</code>/<code>https</code></td>
+<td>Opt-in video backend, the fastest for reading frames in order; reads AV1; required for loading remote media video over <code>http</code>/<code>https</code></td>
 </tr>
 <tr>
 <td><code>cloud</code></td>
