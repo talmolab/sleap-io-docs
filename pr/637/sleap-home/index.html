@@ -4016,13 +4016,15 @@ next to them changes nothing for the new tools.</p>
 <code>FOLDER_ENVS</code>), then <code>$SLEAP_HOME</code>, then <code>~/.sleap</code>. A blank variable counts as
 unset.</p>
 <ul>
-<li><code>$SLEAP_HOME</code> counts as an override, whatever its value: while it is set, no
-  tool imports a legacy folder, leaves a link at a legacy name, or uses a legacy
-  folder in place of its own.</li>
+<li><code>$SLEAP_HOME</code> counts as an override, whatever non-blank value it has (even
+  <code>~/.sleap</code>): while it is set, no tool imports a legacy folder, leaves a link at a
+  legacy name, or uses a legacy folder in place of its own.</li>
 <li>A folder's own variable has the same effect for that folder.</li>
 <li>If <code>$SLEAP_HOME</code> is set and something that is not a folder blocks
   <code>$SLEAP_HOME/&lt;name&gt;</code>, the tool still resolves to <code>$SLEAP_HOME/&lt;name&gt;</code> and fails
   with a clear error naming the blocker, never falling back to a legacy folder.</li>
+<li>If a folder's own variable points at something that is not a folder, the tool
+  likewise fails with a clear error naming it and never falls back.</li>
 </ul>
 <p><strong>Permissions.</strong> On macOS and Linux:</p>
 <ul>
