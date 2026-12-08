@@ -5776,13 +5776,13 @@ and Google Drive are not supported for video — see <a href="../../remote/#remo
 <p>Before decoding, the reader checks that the GPU can decode the video. When it cannot (no GPU, an unsupported codec or pixel format, 10-bit video), it reads with PyAV on the CPU instead and <code>fallback_reason</code> says why; pass <code>strict=True</code> to raise an error instead. <code>sio.probe_nvdec(path)</code> runs the same check on its own.</p>
 <p>Frames are identical to the ones PyAV reads, in grayscale and in color, for codecs that every decoder decodes to the same pixels (H.264, HEVC, VP9). For color, this holds on x86 machines: on ARM (aarch64) ones, FFmpeg converts color to RGB with different code, so PyAV's color frames can differ slightly from the GPU's. Grayscale frames don't go through that conversion. Color video is decoded on the GPU when it is 4:2:0 with an even width and height, which nearly all video is; otherwise it is read with PyAV. Frames are decoded in order: reading a frame before the last one read, or far ahead of it, seeks to the keyframe before it. Variable frame rate videos are sought by the timestamp of every frame (see <a href="#variable-frame-rate-videos">above</a>). Videos whose container has no index or no timestamps to seek by (AVI files with B-frames) are decoded from the start instead.</p>
 <h3 id="tiff-stacks">TIFF stacks<a class="headerlink" href="#tiff-stacks" title="Permanent link">&para;</a></h3>
-<p>A TIFF file can hold a whole stack of frames, in one of several layouts. sleap-io works the layout out from the shape of the stack and the size of its first page. If the frames look wrong, pass the layout as <code>format</code>:</p>
+<p>A TIFF file can hold a whole stack of frames, in one of several layouts. sleap-io uses the axes in the file if ImageJ, OME or tifffile metadata gives them, and otherwise works the layout out from the shape of the stack and the size of its first page. If the frames look wrong, pass the layout as <code>format</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">video</span> <span class="o">=</span> <span class="n">sio</span><span class="o">.</span><span class="n">load_video</span><span class="p">(</span><span class="s2">"stack.tif"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"THW"</span><span class="p">)</span>
 </code></pre></div>
-<p>These stacks need it, since axes metadata in the file is not used:</p>
+<p>Stacks that <code>tifffile.imwrite</code> or imageio saved without axes can need it:</p>
 <ul>
-<li><strong>As many frames as rows.</strong> 480 frames of 480x640 are read as <code>"HWT"</code>, like square frames. Pass <code>format="THW"</code>.</li>
-<li><strong>Saved from a <code>(height, width, frames)</code> array</strong> with the defaults of <code>tifffile.imwrite</code> or imageio, which write one row per page. Unless the frames are square, the rows are read as frames. Pass <code>format="HWT"</code>.</li>
+<li><strong>As many frames as rows.</strong> 480 frames of 480x640 are read as <code>"HWT"</code>, like square frames. Pass <code>format="THW"</code>, or save the stack with <code>tifffile.imwrite(path, stack, metadata={"axes": "TYX"})</code>.</li>
+<li><strong>Saved from a <code>(height, width, frames)</code> array,</strong> which is written one row per page by default. Unless the frames are square, the rows are read as frames. Pass <code>format="HWT"</code>.</li>
 <li><strong>A color image saved as <code>(3, height, width)</code>.</strong> It is read as three grayscale frames, as <code>tifffile</code> saves three grayscale frames the same way. Save it as <code>(height, width, 3)</code> instead.</li>
 </ul>
 <table>
@@ -5811,7 +5811,7 @@ and Google Drive are not supported for video — see <a href="../../remote/#remo
 </tr>
 <tr>
 <td><code>"multi_page"</code></td>
-<td>Separate images, one per frame</td>
+<td>One frame per page or separate image, such as every channel and depth slice of an ImageJ stack</td>
 </tr>
 </tbody>
 </table>
