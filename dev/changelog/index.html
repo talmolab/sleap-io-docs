@@ -384,6 +384,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v0100a1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -685,28 +707,6 @@
     <span class="md-ellipsis">
       
         v0.4.0
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v030" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.3.0
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v020" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.2.0
       
     </span>
   </a>
@@ -3877,6 +3877,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v0100a1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4184,28 +4206,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#v030" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.3.0
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v020" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.2.0
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4225,6 +4225,114 @@
 
 <div class="md-source-file"><a href="../changelog.md" title="View markdown source" class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11M13 9V3.5L18.5 9H13Z"/></svg></a></div>
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v0100a2"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a2">v0.10.0a2</a><a class="headerlink" href="#v0100a2" title="Permanent link">&para;</a></h2>
+<h1>sleap-io v0.10.0a2 Release Notes</h1>
+<blockquote>
+<p>Third pre-release of 0.10.0. Reads the right frames of variable frame rate video and TIFF stacks, adds optional GPU video decoding, and fixes downloads on slow or proxied networks. See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a2/docs/upgrading.md">Upgrading to 0.10</a>.</p>
+</blockquote>
+<h2>Check before upgrading</h2>
+<p>A frame index can now show a different image in two kinds of video. Labels keep their frame indices, so check a few labeled frames in projects that use them.</p>
+<ul>
+<li><strong>MP4 and MOV videos whose frames are not evenly spaced in time</strong>, such as phone and screen recordings, if PyAV is installed. To read them as before, call <code>sio.set_default_frame_timestamps("off")</code> before loading anything. See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a2/docs/upgrading.md#frame-reads-that-differ-from-0100a1">which videos are affected</a>.</li>
+<li><strong>TIFF stacks that opened with the wrong layout</strong>, mostly of non-square frames. Labels files that store the layout, as most do, are not affected. See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a2/docs/upgrading.md#changes-that-remain">what to check</a>.</li>
+</ul>
+<p>Two more changes can affect code:</p>
+<ul>
+<li><strong>Non-square TIFF stacks saved from a <code>(height, width, frames)</code> array</strong> with the defaults of <code>tifffile</code> or imageio opened correctly before and now don't. Pass <code>format="HWT"</code> to <code>sio.load_video</code>.</li>
+<li><strong><code>video.shape</code> reports 4 channels for RGBA and 4-sample TIFF stacks.</strong> It said 3, but their frames already had 4.</li>
+</ul>
+<h2>Installation</h2>
+<p>Pre-releases are opt-in: plain <code>pip install sleap-io</code> continues to install the 0.9.x line.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install &quot;sleap-io&gt;=0.10.0a2&quot;
+# or with uv:
+uv pip install &quot;sleap-io&gt;=0.10.0a2&quot;"><pre>pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a2<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> or with uv:</span>
+uv pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a2<span class="pl-pds">"</span></span></pre></div>
+<h2>What's Changed since <code>v0.10.0a1</code></h2>
+<ul>
+<li><strong>Variable frame rate video (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6807022939" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/634" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/634/hovercard" href="https://github.com/talmolab/sleap-io/pull/634">#634</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873573612" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/636" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/636/hovercard" href="https://github.com/talmolab/sleap-io/pull/636">#636</a>):</strong>
+<ul>
+<li>With PyAV installed, jumping to a frame of an MP4 or MOV returns the same image as reading in order, with the <code>opencv</code> and <code>pyav</code> plugins.</li>
+<li>The new <code>frame_timestamps</code> option controls this, for one video (<code>sio.load_video(path, frame_timestamps=...)</code>) or for all (<code>sio.set_default_frame_timestamps</code>). <code>"auto"</code> is the default, <code>"off"</code> finds frames by frame rate as before, and <code>"scan"</code> also covers MKV and WebM and makes MKV frame counts exact.</li>
+<li>The choice is kept when a video is reopened, copied or pickled. It is not saved in labels files.</li>
+</ul>
+</li>
+<li><strong>TIFF files (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873573612" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/636" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/636/hovercard" href="https://github.com/talmolab/sleap-io/pull/636">#636</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6874840971" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/639" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/639/hovercard" href="https://github.com/talmolab/sleap-io/pull/639">#639</a>):</strong>
+<ul>
+<li>Stacks of non-square frames, and color stacks of one or three frames, open with the right layout.</li>
+<li>Axes in ImageJ, OME and <code>tifffile</code> metadata are used. ImageJ and OME stacks with several channels or depth slices open with one frame per page.</li>
+<li>If one page has several samples per pixel, color samples (RGB, with or without alpha) are one image and any others are frames.</li>
+<li>A <code>format</code> you pass is always used, and is kept when the video is reopened.</li>
+<li>A thumbnail or other page of a different size after a stack is no longer read as a frame.</li>
+</ul>
+</li>
+<li><strong>GPU decoding and faster reads (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6798708664" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/631" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/631/hovercard" href="https://github.com/talmolab/sleap-io/pull/631">#631</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6805591934" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/633" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/633/hovercard" href="https://github.com/talmolab/sleap-io/pull/633">#633</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873573612" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/636" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/636/hovercard" href="https://github.com/talmolab/sleap-io/pull/636">#636</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6876046990" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/640" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/640/hovercard" href="https://github.com/talmolab/sleap-io/pull/640">#640</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6877420260" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/641" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/641/hovercard" href="https://github.com/talmolab/sleap-io/pull/641">#641</a>):</strong>
+<ul>
+<li>Added the optional <code>sio.NVDECVideoReader</code>, which decodes video on NVIDIA GPUs and falls back to the CPU when it can't.</li>
+<li>Added <code>Video.read_batch</code> and <code>Video.read_batch_into</code>, which reads frames into an array you provide. <code>read_batch_into</code> does not accept negative indices. When the frame count is exact, a bad index raises <code>IndexError</code> before anything is written. An array whose dtype can't hold the frames without loss, such as <code>uint8</code> for 16-bit frames, raises <code>TypeError</code>.</li>
+<li>With PyAV, getting a video's frame count and frame rate is faster, which speeds up saving labels.</li>
+<li>Indexing points arrays is faster, which speeds up saving large prediction files.</li>
+</ul>
+</li>
+<li><strong>Other video fixes (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6805591934" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/633" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/633/hovercard" href="https://github.com/talmolab/sleap-io/pull/633">#633</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873573612" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/636" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/636/hovercard" href="https://github.com/talmolab/sleap-io/pull/636">#636</a>):</strong>
+<ul>
+<li>PyAV returns the right frames when jumping around in open-GOP video (the x265 default) and in AVI files with B-frames.</li>
+<li>Videos can be pickled after reading from them, and videos pickled by 0.9 and 0.10.0a1 load.</li>
+</ul>
+</li>
+<li><strong>Downloads (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873575681" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/637" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/637/hovercard" href="https://github.com/talmolab/sleap-io/pull/637">#637</a>):</strong>
+<ul>
+<li>Downloads, including from Google Drive, no longer fail after 5 minutes. They fail if the server sends nothing for 60 seconds, including before it starts to respond.</li>
+<li>Proxy settings are used: <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code> and <code>NO_PROXY</code>, or the system settings on Windows and macOS.</li>
+</ul>
+</li>
+<li><strong>Shared SLEAP folder (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6818977168" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/635" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/635/hovercard" href="https://github.com/talmolab/sleap-io/pull/635">#635</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873575681" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/637" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/637/hovercard" href="https://github.com/talmolab/sleap-io/pull/637">#637</a>):</strong>
+<ul>
+<li>Added <code>sio.sleap_home</code> and <code>sio.sleap_home_path</code>, which give the location of the <code>~/.sleap</code> folder that SLEAP tools share. <code>SLEAP_HOME</code> moves it. sleap-io itself writes nothing there.</li>
+<li>The <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a2/docs/sleap-home.md">layout and rules</a> are documented for other tools: for example, no tool imports settings from an older folder while <code>SLEAP_HOME</code> is set.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.10.0a1...v0.10.0a2"><tt>v0.10.0a1...v0.10.0a2</tt></a></p>
+<h2 id="v0100a1"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a1">v0.10.0a1</a><a class="headerlink" href="#v0100a1" title="Permanent link">&para;</a></h2>
+<h1>sleap-io v0.10.0a1 Release Notes</h1>
+<blockquote>
+<p>Second pre-release of 0.10.0. Adds zero-dependency Analysis HDF5 SLP 3.0 support, optional <code>/preview</code> embedded thumbnails, default cleanup of legacy pre-3.0 hidden points, and automatic Format 3.0 upgrades when saving occluded points (hidden keypoints with coordinates). See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a1/docs/upgrading.md">Upgrading to 0.10</a>.</p>
+</blockquote>
+<h2>Installation</h2>
+<p>Pre-releases are opt-in: plain <code>pip install sleap-io</code> continues to install the 0.9.x line.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install &quot;sleap-io&gt;=0.10.0a1&quot;
+# or with uv:
+uv pip install &quot;sleap-io&gt;=0.10.0a1&quot;"><pre>pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a1<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> or with uv:</span>
+uv pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a1<span class="pl-pds">"</span></span></pre></div>
+<h2>What's Changed since <code>v0.10.0a0</code></h2>
+<ul>
+<li><strong>Legacy hidden-point cleanup &amp; occluded-point round-trip (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6670565256" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/622" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/622/hovercard" href="https://github.com/talmolab/sleap-io/pull/622">#622</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6675042242" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/625" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/625/hovercard" href="https://github.com/talmolab/sleap-io/pull/625">#625</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6690549468" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/626" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/626/hovercard" href="https://github.com/talmolab/sleap-io/pull/626">#626</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6706581682" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/628" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/628/hovercard" href="https://github.com/talmolab/sleap-io/pull/628">#628</a>):</strong>
+<ul>
+<li>Loading pre-3.0 <code>.slp</code> files now cleans legacy hidden points (NaN coordinates with <code>visible=False</code>) by default (<code>clean_legacy_points=True</code>); pass <code>clean_legacy_points=False</code> or <code>legacy_hidden="unlabeled"</code> to opt into raw/unlabeled handling, and use <code>sio convert --clean-legacy-points/--no-clean-legacy-points</code> on the CLI.</li>
+<li>Default <code>slp_version="auto"</code> saves now automatically select <strong>Format 3.0</strong> when a project contains occluded estimates (hidden points with finite coordinates) — including crops with out-of-frame points, <code>from_numpy</code> with <code>visible=0</code>, NWB hidden-with-coordinates, and Analysis HDF5 <code>include_occluded</code>. Labels loaded raw from a pre-3.0 file (<code>clean_legacy_points=False</code>) remain exempt on re-save.</li>
+<li>Note: Format 3.0 <code>.slp</code> files cannot be opened by SLEAP or <code>sleap-io</code> versions earlier than <code>0.10</code>. Once a <code>Labels</code> object is saved in Format 3.0, subsequent default saves continue writing Format 3.0 without warning.</li>
+</ul>
+</li>
+<li><strong>SLP 3.0 Analysis HDF5 bridge &amp; CLI inspection (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6673655893" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/623" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/623/hovercard" href="https://github.com/talmolab/sleap-io/pull/623">#623</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6706452780" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/627" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/627/hovercard" href="https://github.com/talmolab/sleap-io/pull/627">#627</a>):</strong>
+<ul>
+<li>Added zero-dependency Analysis HDF5 bridge and CLI inspection/options.</li>
+<li>Note: Analysis HDF5 string datasets (<code>track_names</code>, <code>node_names</code>, <code>edge_names</code>) now use variable-length UTF-8; read with <code>.asstr("utf-8")[:]</code> or <code>.decode("utf-8")</code>.</li>
+</ul>
+</li>
+<li><strong>Optional <code>/preview</code> HDF5 group &amp; <code>PreviewFrame</code> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6656330634" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/620" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/620/hovercard" href="https://github.com/talmolab/sleap-io/pull/620">#620</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6706452780" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/627" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/627/hovercard" href="https://github.com/talmolab/sleap-io/pull/627">#627</a>):</strong>
+<ul>
+<li>Added optional <code>/preview</code> embedded thumbnails (<code>format_version=1</code>), forward-compatible <code>format_version</code> handling, and declared <code>pillow&gt;=9.1</code> in package dependencies.</li>
+</ul>
+</li>
+<li><strong>Video decoding performance &amp; docs (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6653017190" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/618" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/618/hovercard" href="https://github.com/talmolab/sleap-io/pull/618">#618</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6674890106" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/624" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/624/hovercard" href="https://github.com/talmolab/sleap-io/pull/624">#624</a>):</strong>
+<ul>
+<li>Faster cross-platform PyAV Y-plane and C-contiguous OpenCV decoding.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.10.0a0...v0.10.0a1"><tt>v0.10.0a0...v0.10.0a1</tt></a></p>
 <h2 id="v0100a0"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a0">v0.10.0a0</a><a class="headerlink" href="#v0100a0" title="Permanent link">&para;</a></h2>
 <h1>sleap-io v0.10.0a0 Release Notes</h1>
 <blockquote>
@@ -11478,115 +11586,6 @@ labels.save(&quot;file.slp&quot;, embed=True)"><pre><span class="pl-c"># Fast sa
 <li>Bump to v0.4.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210394633" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/180" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/180/hovercard" href="https://github.com/talmolab/sleap-io/pull/180">#180</a></li>
 </ul>
 <p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.3.0...v0.4.0"><tt>v0.3.0...v0.4.0</tt></a></p>
-<h2 id="v030"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.3.0">v0.3.0</a><a class="headerlink" href="#v030" title="Permanent link">&para;</a></h2>
-<h2>What's Changed</h2>
-<ul>
-<li>Add skeleton symmetry QOL enhancements by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2645277256" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/144" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/144/hovercard" href="https://github.com/talmolab/sleap-io/pull/144">#144</a></li>
-<li>Add support for writing to nwb with ndx-pose &gt; 0.2.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/h-mayorquin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/h-mayorquin">@h-mayorquin</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2639835326" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/143" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/143/hovercard" href="https://github.com/talmolab/sleap-io/pull/143">#143</a></li>
-<li>Check for existence of source video when creating from pkg.slp by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2802443923" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/148" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/148/hovercard" href="https://github.com/talmolab/sleap-io/pull/148">#148</a></li>
-<li>Add <code>Camera</code> class by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2676713795" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/145" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/145/hovercard" href="https://github.com/talmolab/sleap-io/pull/145">#145</a></li>
-<li>Add CameraGroup class by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2699346465" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/146" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/146/hovercard" href="https://github.com/talmolab/sleap-io/pull/146">#146</a></li>
-<li>Minimize NWB testing time by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2856006069" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/155" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/155/hovercard" href="https://github.com/talmolab/sleap-io/pull/155">#155</a></li>
-<li>Implement points array backend by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2855967390" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/154" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/154/hovercard" href="https://github.com/talmolab/sleap-io/pull/154">#154</a></li>
-<li>Fix saving .pkg.slp with empty videos by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2856010244" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/156" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/156/hovercard" href="https://github.com/talmolab/sleap-io/pull/156">#156</a></li>
-<li>Add all MV data structures by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2846628099" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/151" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/151/hovercard" href="https://github.com/talmolab/sleap-io/pull/151">#151</a></li>
-<li>Integrate recording session with labels by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2854987410" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/153" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/153/hovercard" href="https://github.com/talmolab/sleap-io/pull/153">#153</a></li>
-<li>Remove geometric functionality by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2883144906" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/158" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/158/hovercard" href="https://github.com/talmolab/sleap-io/pull/158">#158</a></li>
-<li>Refactor data handling and implement <strong>setitem</strong> for Instances by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2978243574" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/161" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/161/hovercard" href="https://github.com/talmolab/sleap-io/pull/161">#161</a></li>
-<li>Support user instances in <code>Labels.numpy()</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2978323876" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/162" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/162/hovercard" href="https://github.com/talmolab/sleap-io/pull/162">#162</a></li>
-<li>Implement <code>update_from_numpy</code> method for instance updating from tracks array by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2984056519" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/163" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/163/hovercard" href="https://github.com/talmolab/sleap-io/pull/163">#163</a></li>
-<li>Add <code>Labels.from_numpy</code> constructor by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2998120794" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/166" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/166/hovercard" href="https://github.com/talmolab/sleap-io/pull/166">#166</a></li>
-<li>Add repr for mv classes by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/roomrys/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/roomrys">@roomrys</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3000262683" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/167" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/167/hovercard" href="https://github.com/talmolab/sleap-io/pull/167">#167</a></li>
-<li>Add codespell support (config, workflow to detect/not fix) and make it fix some typos by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yarikoptic/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yarikoptic">@yarikoptic</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3017470884" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/168" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/168/hovercard" href="https://github.com/talmolab/sleap-io/pull/168">#168</a></li>
-<li>Update ndx-pose dependency to version &gt;=0.2.1 in environment.yml by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/lochhh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/lochhh">@lochhh</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3017909410" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/169" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/169/hovercard" href="https://github.com/talmolab/sleap-io/pull/169">#169</a></li>
-<li>Remove OpenCV dependency for Rodrigues transformation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3043380718" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/170" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/170/hovercard" href="https://github.com/talmolab/sleap-io/pull/170">#170</a></li>
-<li>Bump to v0.3.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3044502456" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/171" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/171/hovercard" href="https://github.com/talmolab/sleap-io/pull/171">#171</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yarikoptic/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yarikoptic">@yarikoptic</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3017470884" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/168" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/168/hovercard" href="https://github.com/talmolab/sleap-io/pull/168">#168</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.2.0...v0.3.0"><tt>v0.2.0...v0.3.0</tt></a></p>
-<h2 id="v020"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.2.0">v0.2.0</a><a class="headerlink" href="#v020" title="Permanent link">&para;</a></h2>
-<h2>What's Changed</h2>
-<ul>
-<li>Update backend filename when backend isn't created on replace by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2565215393" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/127" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/127/hovercard" href="https://github.com/talmolab/sleap-io/pull/127">#127</a></li>
-<li>Update labels videos list on replace by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2565275960" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/128" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/128/hovercard" href="https://github.com/talmolab/sleap-io/pull/128">#128</a></li>
-<li>Add video writing by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2565464687" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/129" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/129/hovercard" href="https://github.com/talmolab/sleap-io/pull/129">#129</a>
-<ul>
-<li>Add <code>sio.VideoWriter</code>: basic <code>imageio-ffmpeg</code> video writer with sensible H264 presets. This can be used as a context manager:
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="with sio.VideoWriter(&quot;video.mp4&quot;) as vw:
-    for frame in video:
-        vw(frame)"><pre><span class="pl-k">with</span> <span class="pl-s1">sio</span>.<span class="pl-c1">VideoWriter</span>(<span class="pl-s">"video.mp4"</span>) <span class="pl-k">as</span> <span class="pl-s1">vw</span>:
-    <span class="pl-k">for</span> <span class="pl-s1">frame</span> <span class="pl-c1">in</span> <span class="pl-s1">video</span>:
-        <span class="pl-en">vw</span>(<span class="pl-s1">frame</span>)</pre></div>
-</li>
-<li>Add <code>sio.save_video</code>: high-level video writing. This can be used to quickly write a set of frames or even a whole <code>Video</code> for easy (if inefficient) re-encoding:
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bad_video = sio.load_video(&quot;unseekable.avi&quot;)
-sio.save_video(bad_video, &quot;seekable.mp4&quot;)"><pre><span class="pl-s1">bad_video</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_video</span>(<span class="pl-s">"unseekable.avi"</span>)
-<span class="pl-s1">sio</span>.<span class="pl-c1">save_video</span>(<span class="pl-s1">bad_video</span>, <span class="pl-s">"seekable.mp4"</span>)</pre></div>
-</li>
-<li>Added <code>IndexError</code> in <code>VideoBackend</code> to enable sequence protocol for iteration over <code>Video</code>s:
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="for frame in video:
-    pass"><pre><span class="pl-k">for</span> <span class="pl-s1">frame</span> <span class="pl-c1">in</span> <span class="pl-s1">video</span>:
-    <span class="pl-k">pass</span></pre></div>
-</li>
-<li>Refactored <code>sio.io.video</code> to <code>sio.io.video_reading</code>.</li>
-</ul>
-</li>
-<li>Fixes to get JABS export to work with new data by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2574381983" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/132" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/132/hovercard" href="https://github.com/talmolab/sleap-io/pull/132">#132</a></li>
-<li>Make skeleton nodes mutable by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2628319879" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/135" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/135/hovercard" href="https://github.com/talmolab/sleap-io/pull/135">#135</a></li>
-<li>Add skeleton manipulation utilities by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2628342740" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/136" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/136/hovercard" href="https://github.com/talmolab/sleap-io/pull/136">#136</a>
-<ul>
-<li><code>Skeleton</code>
-<ul>
-<li><code>__contains__(node: NodeOrIndex)</code>: Returns <code>True</code> if a node exists in the skeleton.</li>
-<li><code>rebuild_cache()</code>: Method allowing explicit regeneration of the caching attributes from the nodes.</li>
-<li>Caching attributes are now named <code>_name_to_node_cache</code> and <code>_node_to_ind_cache</code>, better reflecting the mapping directionality.</li>
-<li><code>require_node(node: NodeOrIndex, add_missing: bool = True)</code>: Returns a <code>Node</code> given a <code>Node</code>, <code>int</code> or <code>str</code>. If <code>add_missing</code> is <code>True</code>, the node is added or created, otherwise an <code>IndexError</code> is raised. This is helpful for flexibly converting between node representations with convenient existence handling.</li>
-<li><code>add_nodes(list[Node | str])</code>: Convenience method to add a list of nodes.</li>
-<li><code>add_edges(edges: list[Edge | tuple[NodeOrIndex, NodeOrIndex]])</code>: Convenience method to add a list of edges.</li>
-<li><code>rename_nodes(name_map: dict[NodeOrIndex, str] | list[str])</code>: Method to rename nodes either by specifying a potentially partial mapping from node(s) to new name(s), or a list of new names. Handles updating both the <code>Node.name</code> attributes and the cache.</li>
-<li><code>rename_node(old_name: NodeOrIndex, new_name: str)</code>: Shorter syntax for renaming a single node.</li>
-<li><code>remove_nodes(nodes: list[NodeOrIndex])</code>: Method for removing nodes from the skeleton and updating caches. <strong>Does NOT update corresponding instances.</strong></li>
-<li><code>remove_node(node: NodeOrIndex)</code>: Shorter syntax for removing a single node.</li>
-<li><code>reorder_nodes(new_order: list[NodeOrIndex])</code>: Method for setting the order of the nodes within the skeleton with cache updating. <strong>Does NOT update corresponding instances.</strong></li>
-</ul>
-</li>
-<li><code>Instance</code>/<code>PredictedInstance</code>
-<ul>
-<li><code>update_skeleton()</code>: Updates the <code>points</code> attribute on the instance to reflect changes in the associated skeleton (removed nodes and reordering). This is called internally after updating the skeleton from the <code>Labels</code> level, but also exposed for more complex data manipulation workflows.</li>
-<li><code>replace_skeleton(new_skeleton: Skeleton, node_map: dict[NodeOrIndex, NodeOrIndex] | None = None, rev_node_map: dict[NodeOrIndex, NodeOrIndex] | None = None)</code>: Method to replace the skeleton on the instance with optional capability to specify a node mapping so that data stored in the <code>points</code> attribute is retained and associated with the right nodes in the new skeleton. Mapping is specified in <code>node_map</code> from old to new nodes and defaults to mapping between node objects with the same name. <code>rev_node_map</code> maps new nodes to old nodes and is used internally when calling from the <code>Labels</code> level as it bypasses validation.</li>
-</ul>
-</li>
-<li><code>Labels</code>
-<ul>
-<li><code>instances</code>: Convenience property that returns a generator that loops over all labeled frames and returns all instances. This can be lazily iterated over without having to construct a huge list of all the instances.</li>
-<li><code>rename_nodes(name_map: dict[NodeOrIndex, str] | list[str], skeleton: Skeleton | None = None)</code>: Method to rename nodes in a specified skeleton within the labels.</li>
-<li><code>remove_nodes(nodes: list[NodeOrIndex], skeleton: Skeleton | None = None)</code>: Method to remove nodes in a specified skeleton within the labels. This also updates all instances associated with the skeleton, removing point data for the removed nodes.</li>
-<li><code>reorder_nodes(new_order: list[NodeOrIndex], skeleton: Skeleton | None = None)</code>: Method to reorder nodes in a specified skeleton within the labels. This also updates all instances associated with the skeleton, reordering point data for the nodes.</li>
-<li><code>replace_skeleton(new_skeleton: Skeleton, old_skeleton: Skeleton | None = None, node_map: dict[NodeOrIndex, NodeOrIndex] | None = None)</code>: Method to replace a skeleton entirely within the labels, updating all instances associated with the old skeleton to use the new skeleton, optionally with node remapping to retain previous point data.</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>Add more checks for video seeking/reading failure by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2628896640" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/138" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/138/hovercard" href="https://github.com/talmolab/sleap-io/pull/138">#138</a></li>
-<li>Fix <code>HDF5Video</code> edge cases by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2628873190" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/137" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/137/hovercard" href="https://github.com/talmolab/sleap-io/pull/137">#137</a></li>
-<li>Docs changelog generation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2565868033" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/130" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/130/hovercard" href="https://github.com/talmolab/sleap-io/pull/130">#130</a></li>
-<li>Add <code>Labels.extract</code>, <code>Labels.trim</code> and <code>Video.save</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2633787784" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/140" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/140/hovercard" href="https://github.com/talmolab/sleap-io/pull/140">#140</a>
-<ul>
-<li><code>LabeledFrame.frame_idx</code>: Now always converted to <code>int</code> type.</li>
-<li><code>Video.close()</code>: Now caches backend metadata to <code>Video.backend_metadata</code> to persist metadata on close.</li>
-<li><code>copy.deepcopy()</code> now works on <code>Video</code> objects even if backend is open.</li>
-<li><code>Video.save(save_path: str | Path, frame_inds: list[int] | np.ndarray | None = None, video_kwargs: dict[str, Any] | None = None)</code>: Method to save a video file to an MP4 using <code>VideoWriter</code> with an optional subset of frames.</li>
-<li><code>Labels.extract(inds: list[int] | list[tuple[Video, int]] | np.ndarray, copy: bool = True)</code>: Add method to extract a subset of frames from the labels, optionally making a copy, and return a new <code>Labels</code> object.</li>
-<li><code>Labels.trim(save_path: str | Path, frame_inds: list[int] | np.ndarray, video: Video | int | None = None, video_kwargs: dict[str, Any] | None = None)</code>: Add method to extract a subset of the labels, write a video clip with the extracted friends, and adjust frame indices to match the clip.</li>
-</ul>
-</li>
-<li>Docs automation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2633896310" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/141" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/141/hovercard" href="https://github.com/talmolab/sleap-io/pull/141">#141</a></li>
-<li>Add more examples to docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2633978475" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/142" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/142/hovercard" href="https://github.com/talmolab/sleap-io/pull/142">#142</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.1.10...v0.2.0"><tt>v0.1.10...v0.2.0</tt></a></p>
 
 
 
