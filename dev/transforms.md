@@ -27,8 +27,38 @@ Both approaches automatically:
 - Transform all video frames
 - Adjust all landmark coordinates using affine transformations
 - Preserve alignment between poses and video
+- Drop a stored `area` (for example from COCO) from instance and bounding box
+  `metadata`, since it no longer matches the transformed image
+- Hide points that land outside the output frame, keeping their transformed
+  coordinates (see [Points outside the frame](#points-outside-the-frame))
 
 ![Original frame](assets/transforms/original.png)
+
+### Points outside the frame
+
+A point that falls outside the output frame after a transform (for example,
+after a crop) is marked not visible but stays **labeled**, with its transformed
+coordinates kept. Its [state](model/poses.md#point-flags-and-states) becomes
+`OCCLUDED`: the point was annotated and its location is known, it is just out of
+view, so training can still supervise against it.
+
+This is a deliberate exception to the rule that helpers which hide a node clear
+its coordinates (see [Rule 2](model/poses.md#point-flags-and-states)). Points
+that were unlabeled, or had no location, are left as they were.
+
+Only SLP format 3.0 stores these occluded estimates (the 2.x layout can't tell
+them from stale positions, see [Which layout a save writes](formats/slp.md#which-layout-a-save-writes)),
+so saving transformed labels with a point outside the frame writes format 3.0
+by default, with a `SlpLayoutWarning`, even when the source was a 2.x file. That
+includes `sio transform` and `transform_labels` with embedded videos. Pass
+`slp_version="v2"` (`--slp-version v2`) to keep the 2.x layout: the coordinates
+are written, but loading that file reads those points as absent by default.
+
+Exporters that write occluded estimates keep these coordinates too: COCO and
+Ultralytics ternary export write them as `v=1` with coordinates outside the
+image. To drop them instead, clear them after transforming, for example with
+[`set_hidden`][sleap_io.Instance.set_hidden] or
+[`set_unlabeled`][sleap_io.Instance.set_unlabeled].
 
 ---
 

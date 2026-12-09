@@ -789,16 +789,16 @@ labels.replace_skeleton(
         "head": "HEAD",
         "trunk": "CENTROID",
         "tti": "TAIL_BASE"
-        # "TAIL_TIP" will have NaN values since there's no correspondence
+        # "TAIL_TIP" has no correspondence, so it becomes unlabeled
     }
 )
 
-# Save with the new skeleton format
+# Unlabeled points are saved as such (SLP format 3.0)
 labels.save("labels_with_new_skeleton.slp")
 ```
 
 !!! warning
-    Nodes without correspondence in the `node_map` will have NaN values in the resulting instances.
+    Nodes without correspondence in the `node_map` become hidden with no location (NaN coordinates) in the resulting instances. Pass `unmapped="unlabeled"` to `replace_skeleton` to mark them as [unlabeled](model/poses.md#point-flags-and-states) instead.
 
 !!! tip
     This is particularly useful when converting between different annotation tools or skeleton conventions.
@@ -841,6 +841,8 @@ labels.save("predictions.smoothed.slp")
 
 !!! warning
     When updating from numpy, the array shape must match the original data structure exactly.
+    A NaN in the updated array hides a previously visible point and clears its coordinates, so
+    filters that spread NaNs (like the moving average above) also hide points next to gaps.
 
 !!! note "See also"
     - [`Labels.numpy`](model/labels.md#sleap_io.Labels.numpy): Array conversion options
@@ -1154,9 +1156,29 @@ print(sio.get_default_video_plugin())  # "FFMPEG"
 
     | Backend | Install | Speed | Notes |
     |---------|---------|-------|-------|
-    | **FFMPEG** (`FFMPEG`) | Bundled (always available) | Moderate | Default. Most reliable, best seeking accuracy |
-    | **OpenCV** (`opencv`) | `pip install sleap-io[opencv]` | Fastest | May have platform-specific issues |
-    | **PyAV** (`pyav`) | `pip install sleap-io[pyav]` | Fast | Alternative FFMPEG wrapper |
+    | **OpenCV** (`opencv`) | `pip install sleap-io[opencv]` | Fast | Default when installed. May have platform-specific issues |
+    | **FFMPEG** (`FFMPEG`) | Bundled (always available) | Moderate | Default when OpenCV is not installed. Slow at random access |
+    | **PyAV** (`pyav`) | `pip install sleap-io[pyav]` | Fastest for reading frames in order | Opt-in. Decodes on several threads |
+
+!!! note "Which backend is used by default"
+
+    When no plugin is set, sleap-io uses the first installed backend in the order
+    OpenCV, FFMPEG, PyAV. Installing PyAV does not change which backend decodes
+    your videos (apart from AV1, below), but it can change which frame OpenCV
+    returns for an index: in MP4 and MOV files whose frames are not evenly spaced
+    in time, PyAV is also used to find frames by their timestamps. See
+    [Variable frame rate videos](model/video.md#variable-frame-rate-videos) for
+    when this applies and how to turn it off.
+
+!!! tip "Reading faster with PyAV"
+
+    In our measurements on H.264 video, PyAV reads frames in order about 2-4x
+    faster than OpenCV, and reads frames at random positions 10-20% slower. To
+    use it, pass `plugin="pyav"` to `sio.load_video()` or call
+    `sio.set_default_video_plugin("pyav")`. Its pixel values can differ from
+    OpenCV's by a level or two, and for MKV files, which store no frame count,
+    both estimate the number of frames from the duration and frame rate (pass
+    `frame_timestamps="scan"` to count them).
 
 !!! note "AV1 videos"
 
@@ -1209,6 +1231,7 @@ print(sio.get_default_image_plugin())  # "opencv"
     - [`set_default_image_plugin`](formats/#sleap_io.set_default_image_plugin): Set image encoding backend
     - [`get_default_video_plugin`](formats/#sleap_io.get_default_video_plugin): Get current video backend
     - [`get_default_image_plugin`](formats/#sleap_io.get_default_image_plugin): Get current image backend
+    - [`set_default_frame_timestamps`, `get_default_frame_timestamps`](model/video.md#variable-frame-rate-videos): Set or get how frames are found in variable frame rate videos
 
 ## Segmentation
 

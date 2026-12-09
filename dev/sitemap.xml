@@ -45,7 +45,15 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
+         <loc>https://io.sleap.ai/dev/sleap-home/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
          <loc>https://io.sleap.ai/dev/transforms/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://io.sleap.ai/dev/upgrading/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -153,6 +161,10 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/home/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
          <loc>https://io.sleap.ai/dev/reference/sleap_io/version/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -185,6 +197,14 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/io/_slp_inspect/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/io/_video_index/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
          <loc>https://io.sleap.ai/dev/reference/sleap_io/io/alphatracker/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -209,6 +229,10 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/io/format_defaults/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
          <loc>https://io.sleap.ai/dev/reference/sleap_io/io/geojson/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -226,6 +250,10 @@
     </url>
     <url>
          <loc>https://io.sleap.ai/dev/reference/sleap_io/io/main/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/io/nvdec/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -338,6 +366,14 @@
     </url>
     <url>
          <loc>https://io.sleap.ai/dev/reference/sleap_io/model/matching/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/model/preview/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://io.sleap.ai/dev/reference/sleap_io/model/record_metadata/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>

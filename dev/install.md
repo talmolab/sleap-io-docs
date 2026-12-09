@@ -2,6 +2,10 @@
 
 sleap-io can be used as a CLI tool, a Python library, or a dependency of another package. Choose the installation method that best fits your use case.
 
+sleap-io 0.10 requires Python 3.11 or newer. For Python 3.10, use sleap-io 0.9.x. Its `pyav` extra (also in `all`) installs PyAV 18.1.1 or newer, which on Apple Silicon Macs has wheels for macOS 14 and newer only.
+
+Upgrading from 0.9? Files keep working both ways by default: see [Upgrading to 0.10](upgrading.md) for what changed and which versions work together.
+
 ---
 
 ## Quick Start
@@ -390,8 +394,8 @@ sleap-io uses optional dependencies for specific features:
 
 | Extra | Packages | Purpose |
 |-------|----------|---------|
-| `opencv` | `opencv-python` | Fastest video backend (2-3x faster) |
-| `pyav` | `av` | Balanced speed/features video backend; required for loading remote media video over `http`/`https` |
+| `opencv` | `opencv-python` | Fast video backend; the default when installed |
+| `pyav` | `av` | Opt-in video backend, the fastest for reading frames in order; reads AV1; required for loading remote media video over `http`/`https` |
 | `cloud` | `s3fs`, `gcsfs`, `adlfs` | Load `.slp` from cloud-storage URLs (`s3://`, `gs://`/`gcs://`, `az://`/`abfs://`) |
 | `mat` | `pymatreader` | LEAP `.mat` file support |
 | `polars` | `polars`, `pyarrow` | Fast dataframe operations |

@@ -80,6 +80,7 @@ sio --version
 
 # Inspect a labels file
 sio show labels.slp                    # Basic summary
+sio show labels.slp --format           # Format, layout, tables, point states
 sio show labels.slp --skeleton         # Detailed skeleton info
 sio show labels.slp --video            # Detailed video info (all videos)
 sio show labels.slp --vi 0             # Show specific video by index
@@ -99,6 +100,7 @@ sio convert labels.slp -o labels.nwb
 sio convert labels.slp -o labels.pkg.slp --embed user
 sio convert data.json -o labels.slp --from coco
 sio convert labels.slp -o dataset/ --to ultralytics
+sio convert analysis.h5 -o labels.slp  # Auto-detected Analysis HDF5 input
 
 # Split into train/val/test sets
 sio split labels.slp -o splits/                          # 80/20 train/val
@@ -141,6 +143,7 @@ sio fix labels.slp --dry-run                               # Preview without cha
 sio fix labels.slp --remove-predictions                    # Also remove predictions
 sio fix labels.slp --remove-untracked-predictions          # Surgical pred removal
 sio fix labels.slp --consolidate-skeletons                 # Force single skeleton
+sio fix labels.slp --clean-legacy-points --slp-version v3  # Clean stale hidden coords before v3
 sio fix labels.slp --prefix "C:\data" /mnt/data            # Fix cross-platform paths
 
 # Render video with pose overlays
@@ -179,6 +182,29 @@ sio transform video.mp4 --scale 0.5 -o video_scaled.mp4    # Transform raw video
 ```
 
 ---
+
+## SLP save options
+
+Every command that writes an SLP file (`convert`, `embed`, `split`, `unsplit`,
+`merge`, `filenames`, `fix`, `unembed`, `trim`, `reencode`, `apply-crops` and
+`transform`) takes the same options for it:
+
+| Option | Description |
+|--------|-------------|
+| `--slp-version` | `auto` (default): the 2.x layout that sleap-io < 0.10 and SLEAP can open, unless the input is a format 3.0 file or holds content only format 3.0 can store (then format 3.0, with a warning). `v2`: always the 2.x layout. `v3`: always format 3.0 |
+| `--legacy-format` | Same as `--slp-version v2` |
+| `--unlabeled-as` | With `--slp-version v2`: `error` (default) or `absent` for points marked as not labeled |
+| `--compression` | `gzip` or `lzf` for the table columns (default: uncompressed) |
+| `--image-format` | `png`, `jpg` (or `jpeg`) or `hdf5` for embedded frames |
+| `--image-quality` | JPEG quality (0-100) or PNG compression level (0-9), with `--image-format` |
+| `--preview` | Store downscaled JPEG preview frame(s) in `/preview`: `auto` (default), `none`/`false`/`0` (omit), `true` (capture 1 frame), or a positive integer count. Explicit capture opens external videos automatically |
+| `--save-embedding-vectors/--no-save-embedding-vectors` | Persist appearance embedding vectors (`/embeddings`) in output (default: off; links are always saved) |
+| `--preserve-unknown` | Carry over unrecognized top-level HDF5 groups/datasets from the source SLP file (default: off) |
+
+Commands that write several files (`split`) give them one layout: format 3.0 if
+any of them needs it. Setting the environment variable `SLEAP_IO_V3_DEFAULTS=1`
+makes `auto` write format 3.0. See
+[Which layout a save writes](formats/slp.md#which-layout-a-save-writes).
 
 ## `sio show`
 
@@ -244,12 +270,13 @@ The default view shows:
 | Option | Short | Description |
 |--------|-------|-------------|
 | `--input` | `-i` | Input file (can also pass as positional argument) |
+| `--format` | | Show detailed file format, layout, tables, point states, legacy diagnostics, record metadata, preview frames, and compatibility info |
 | `--skeleton` | `-s` | Show detailed skeleton tables (nodes, edges, symmetries) |
 | `--video` | `-v` | Show detailed video info (opens backends by default) |
 | `--video-index N` | `--vi N` | Show only video at index N (0-based). Implies --video |
 | `--tracks` | `-t` | Show track table with instance counts per track |
 | `--provenance` | `-p` | Show provenance/metadata from the file |
-| `--all` | `-a` | Show all details (combines all flags above) |
+| `--all` | `-a` | Show all details (combines `--format`, `--skeleton`, `--video`, `--tracks`, `--provenance`) |
 | `--lf N` | | Show details for labeled frame at index N |
 | `--frames` | | List all labeled frames (video, frame index, instance counts) |
 | `--json` | | Output as JSON (machine-readable, includes all details) |
@@ -258,6 +285,18 @@ The default view shows:
 
 !!! tip "Viewing a specific video"
     Use `--video-index N` (or `--vi N`) to show only a specific video by its index. For example, `sio show labels.slp --vi 0` shows only the first video, while `sio show labels.slp -v` shows all videos.
+
+### Format & Layout Details
+
+```bash
+sio show labels.slp --format
+```
+
+Shows the file's SLP format version, on-disk table layout (`v3_columnar`, `v2_compound`, `v2_flat2d`, or `mixed`), SLEAP 1.6 compatibility, default `auto` re-save layout, compression, per-table row/compression/unknown-column breakdown, point-state counts (`visible`, `occluded`, `absent`, `unlabeled`, `verified`), legacy stale-point diagnostics (for SLP `< 3.0`), record metadata keys/types, `/preview` frame specs, and unrecognized top-level HDF5 entries.
+
+For Analysis HDF5 files, `--format` displays the axis preset, `sleap-io` version, `include_occluded` flag, detected modalities, and dataset shapes/dtypes/dims/compression.
+
+For future unreadable SLP files (e.g., `format_id >= 4.0` or unsupported `required_features`), `sio show` still succeeds (exit code `0`) and prints a warning header panel (or JSON with `"readable": false`, `"error"`, and `"slp"`) describing the version, layout, and unsupported features.
 
 ### Detailed Skeleton View
 
@@ -385,7 +424,7 @@ Labeled Frame 0
     points = [(512.18, 302.56), (498.32, 315.89), (475.23, 340.12), ...]
 ```
 
-The `points` list is copyable Python code matching the skeleton node order.
+The `points` list is copyable Python code matching the skeleton node order. When present, frame `Negative: yes` status, frame/instance `Metadata:`, point-state counts (`occluded`, `absent`, `unlabeled`), and occluded coordinates marked with `*` are also displayed.
 
 ### Provenance Information
 
@@ -409,7 +448,7 @@ Provenance
 sio show labels.slp --all
 ```
 
-Combines `--skeleton`, `--video`, `--tracks`, and `--provenance` for a complete view.
+Combines `--format`, `--skeleton`, `--video`, `--tracks`, and `--provenance` for a complete view.
 
 ### JSON Output
 
@@ -419,9 +458,9 @@ sio show labels.slp --json
 
 Emits a single machine-readable JSON document on stdout, designed for scripting
 and for LLM agents inspecting SLP files. JSON mode always includes all details
-(full skeleton definitions, per-video info, tracks, identities, categories,
-frame-spanning events, and provenance), so the individual detail flags are not
-needed:
+(format metadata under `"slp"` or `"analysis_h5"`, full skeleton definitions,
+per-video info, tracks, identities, categories, frame-spanning events, and
+provenance), so the individual detail flags are not needed:
 
 ```json
 {
@@ -439,10 +478,17 @@ needed:
     "n_tracks": 0,
     "n_identities": 0,
     "n_categories": 0,
+    "n_bboxes": 0,
+    "n_centroids": 0,
     "n_masks": 0,
+    "n_label_images": 0,
     "n_rois": 0,
     "n_events": 0,
     "n_event_types": 0,
+    "n_sessions": 0,
+    "n_negative_frames": 0,
+    "n_suggestions": 0,
+    "n_preview_frames": 0,
     "n_instances_with_identity_embedding": null,
     "n_instances_with_category_embedding": null
   },
@@ -472,7 +518,13 @@ needed:
   "categories": [],
   "event_types": [],
   "events": [],
-  "provenance": {}
+  "provenance": {},
+  "slp": {
+    "format_id": 1.4,
+    "layout": "v2_compound",
+    "sleap_16_compatible": true,
+    "readable": true
+  }
 }
 ```
 
@@ -483,8 +535,9 @@ Combine with the navigation flags for deeper inspection:
 # instances (fast even on large files thanks to lazy loading)
 sio show labels.slp --json --frames
 
-# Full detail for one labeled frame, including per-instance points
-# (x, y coordinates in skeleton node order; occluded points are [null, null])
+# Full detail for one labeled frame, including per-instance points,
+# point_states, point_verified, points_with_occluded (when occluded points
+# exist), is_negative, and record metadata
 sio show labels.slp --json --lf 0
 
 # Standalone video files work too (shape, fps, codec, bitrate, GOP size)
@@ -495,6 +548,15 @@ Notes:
 
 - Output is strict JSON: NaN/Infinity are converted to `null`, so it parses
   with any standard JSON library (`sio show x.slp --json | jq .stats`).
+- `format` reports `"labels_package"` whenever the file contains actual embedded
+  videos (regardless of filename suffix) and `"labels"` otherwise.
+- For SLP files, `"slp"` contains the format version, layout, table metadata,
+  point states, legacy point diagnostics, record metadata schema, `/preview`
+  frame info, and compatibility flags. For Analysis HDF5 files, `"analysis_h5"`
+  reports preset, version, `include_occluded`, modalities, and dataset schemas.
+- For unreadable future SLP files (`format_id >= 4.0` or unsupported
+  `required_features`), `--json` emits `"readable": false`, `"error"`, and
+  `"slp"` with exit code `0`.
 - `stats.n_instances_with_identity_embedding` and
   `stats.n_instances_with_category_embedding` are `null` when lazy loading is
   active (counting would require materializing all frames); pass `--no-lazy`
@@ -502,8 +564,8 @@ Notes:
 - [Categories](model/category.md) are reported alongside identities:
   `stats.n_categories` counts the catalog and each `categories` entry is
   `{"index", "name"}` (parallel to `identities`).
-- Embedded package details (`embedded`, `shape`, `embedded_frames`) require
-  open video backends; pass `--open-videos` to populate them.
+- Embedded package details (`shape`, `embedded_frames`) require open video
+  backends; pass `--open-videos` to populate them.
 - Frame-spanning [events](model/events.md) are reported when present. Each
   `event_types` entry is `{"index", "name"}` (plus `"description"` / `"metadata"`
   when set); each `events` entry is `{"index", "type", "video", "start_frame",
@@ -575,28 +637,42 @@ sio convert spots.csv -o labels.slp --from trackmate
 |--------|-------------|
 | `-i, --input` | Input file path (can also pass as positional argument) |
 | `-o, --output` | Output file path (required) |
-| `--from` | Input format (required for `.json` and `.h5` files) |
+| `--from` | Input format (required for `.json` and unrecognized `.h5`/`.hdf5` files) |
 | `--to` | Output format (inferred from extension if not specified) |
 | `--embed` | Embed video frames in output (`user`, `all`, `suggestions`, `source`) |
+| `--slp-version` | SLP layout: `auto` (default), `v2` or `v3`; see [SLP save options](#slp-save-options) (SLP output only) |
+| `--legacy-format` | Same as `--slp-version v2` (SLP output only) |
+| `--unlabeled-as` | How `--slp-version v2` handles points marked as not labeled: `error` (default) or `absent` (save them as hidden points) (SLP output with `--slp-version v2` only) |
+| `--compression` | Compress the SLP table columns: `gzip` or `lzf` (default: uncompressed) (SLP output only) |
+| `--image-format` | Image format for embedded frames: `png`, `jpg` (or `jpeg`) or `hdf5` (default: keep PNG/JPEG sources, PNG otherwise) (SLP output only) |
+| `--image-quality` | JPEG quality (0-100) with `--image-format jpg`, or PNG compression level (0-9) with `--image-format png` (SLP output only) |
+| `--preview` | Store downscaled JPEG preview frame(s) in `/preview`: `auto`, `none`/`false`/`0`, `true`, or a positive integer count (SLP output only) |
+| `--save-embedding-vectors/--no-save-embedding-vectors` | Save appearance embedding vectors (`/embeddings`) in output (SLP and `analysis_h5` output only) |
+| `--preserve-unknown` | Carry over unrecognized top-level HDF5 groups/datasets from source SLP (SLP output only) |
+| `--clean-legacy-points/--no-clean-legacy-points` | When reading SLP `< 3.0` files, clear stale coordinates on hidden points and hide visible points without coordinates (default: clean, as `load_slp` does). `--no-clean-legacy-points` keeps the points as stored (`slp` input only; passing either form with other input is an error) |
+| `--visibility-encoding` | Keypoint visibility encoding for `coco` and `ultralytics` input or output. Input: `legacy` (default), `ternary`, `binary`, or `auto`. Output: `ternary` (default) or `binary` |
+| `--v0-as` | How to read `v=0` keypoints with the ternary or binary encoding: `unlabeled` or `absent` (coco and ultralytics input only) |
+| `--keep-metadata/--no-keep-metadata` | Keep COCO annotation/image fields (`ids`, `iscrowd`, `area`, file names) as record metadata (`coco` input only) |
 | `--csv-format` | CSV output format: `sleap`, `dlc`, `points`, `instances`, `frames` |
 | `--scorer` | Scorer name for DLC CSV output (default: `sleap-io`) |
 | `--save-metadata` | Save JSON metadata file for CSV round-trip support |
-| `--h5-dim-order` | HDF5 axis ordering: `matlab` or `standard` (analysis_h5 only) |
-| `--min-occupancy` | Filter tracks below this occupancy ratio (analysis_h5 only) |
+| `--h5-dim-order` | HDF5 axis ordering: `matlab` or `standard` (`analysis_h5` output only) |
+| `--min-occupancy` | Filter tracks below this occupancy ratio (`analysis_h5` output only) |
+| `--include-occluded` | Keep estimated `(x, y)` coordinates for occluded points in `tracks` instead of `NaN` (`analysis_h5` output only) |
 | `--coco-category-as-track` | Treat each COCO category as a persistent identity track (coco input only) |
 | `--coco-segmentation` | COCO polygon handling: `mask` (rasterize) or `roi` (keep as vector ROIs); default `mask` (coco input only) |
 
 ### Supported Formats
 
-**Input formats:** `slp`, `nwb`, `coco`, `labelstudio`, `alphatracker`, `jabs`, `dlc`, `dlc_project`, `csv`, `trackmate`, `ultralytics`, `leap`
+**Input formats:** `slp`, `nwb`, `coco`, `labelstudio`, `alphatracker`, `jabs`, `analysis_h5`, `dlc`, `dlc_project`, `csv`, `trackmate`, `ultralytics`, `leap`
 
 **Output formats:** `slp`, `nwb`, `coco`, `labelstudio`, `jabs`, `ultralytics`, `csv`, `analysis_h5`
 
-!!! note "Events are SLP-only"
+!!! note "Event preservation"
     Frame-spanning [events](model/events.md) and their event-type catalog are
-    only representable in the `slp` format. Converting an event-bearing file to any
-    other output format drops them, and `sio convert` prints a warning (to stderr)
-    saying how many events and event types were discarded.
+    persisted in `slp` and `analysis_h5` formats. Converting an event-bearing
+    file to any other output format drops them, and `sio convert` prints a
+    warning (to stderr) saying how many events and event types were discarded.
 
 ### Format Detection
 
@@ -608,7 +684,7 @@ The CLI automatically detects formats from file extensions:
 | `.nwb` | NWB | NWB |
 | `.mat` | LEAP | - |
 | `.csv` | TrackMate or DeepLabCut (auto-detected from headers) | CSV |
-| `.h5` / `.hdf5` | (ambiguous) | Analysis HDF5 |
+| `.h5` / `.hdf5` | Analysis HDF5 or JABS (auto-detected from HDF5 structure; otherwise requires `--from`) | Analysis HDF5 |
 | Directory with `data.yaml` | Ultralytics | Ultralytics |
 | Directory with `config.yaml` + `labeled-data/` (or a project `config.yaml`) | DeepLabCut project | - |
 
@@ -630,6 +706,16 @@ sio convert annotations.json -o labels.slp --from coco \
     --coco-category-as-track --coco-segmentation roi
 ```
 
+COCO and Ultralytics keypoints carry a visibility code per point. By default they are read as sleap-io 0.9 read them (`v=0` hidden, any other code visible), which keeps the output in the SLP 2.x layout. `--visibility-encoding` and `--v0-as` choose another reading (see [Keypoint visibility](formats/coco.md#keypoint-visibility)). `auto` detects binary files, but CrowdPose and other binary datasets are safer to read with an explicit `binary`:
+
+```bash
+# COCO's own reading: v=0 unlabeled, v=1 occluded (written in SLP format 3.0)
+sio convert annotations.json -o labels.slp --from coco --visibility-encoding auto
+
+# CrowdPose uses binary visibility (0/1)
+sio convert crowdpose_train.json -o labels.slp --from coco --visibility-encoding binary
+```
+
 **Ambiguous extensions** (`.json`, `.h5`) require explicit `--from`:
 
 ```bash
@@ -640,6 +726,34 @@ sio convert -i data.json -o labels.slp --from alphatracker
 
 # .h5 is read as JABS
 sio convert -i data.h5 -o labels.slp --from jabs
+```
+
+### Files for older SLEAP releases
+
+SLP files are written in the 2.x layout that sleap-io < 0.10 and SLEAP can open,
+unless the input is a [format 3.0](formats/slp.md#format-30-current) file or holds
+content only format 3.0 can store (see [SLP save options](#slp-save-options)). To
+be sure of the older layout, pass `--slp-version v2` (or `--legacy-format`):
+
+```bash
+sio convert labels.slp -o labels.v2.slp --slp-version v2
+```
+
+The 2.x layout can't store points marked as not labeled (for example COCO `v=0`
+keypoints read with `--visibility-encoding auto`), so the conversion fails (with
+a non-zero exit code) when there are any. Pass `--unlabeled-as absent` to save
+them as hidden points instead:
+
+```bash
+sio convert annotations.json -o labels.v2.slp --from coco \
+    --visibility-encoding auto --slp-version v2 --unlabeled-as absent
+```
+
+`--compression gzip` or `--compression lzf` writes smaller SLP files (in either
+layout) at some cost in read speed; see [Compression](formats/slp.md#compression):
+
+```bash
+sio convert labels.slp -o labels.small.slp --compression gzip
 ```
 
 ### Embedding Frames
@@ -655,6 +769,9 @@ sio convert labels.slp -o labels.pkg.slp --embed all
 
 # Embed labeled frames plus suggestions
 sio convert labels.slp -o labels.pkg.slp --embed suggestions
+
+# Store the frames as JPEG (quality 95) instead of PNG
+sio convert labels.slp -o labels.pkg.slp --embed user --image-format jpg --image-quality 95
 ```
 
 !!! info "Embedding options"
@@ -737,6 +854,8 @@ sio convert labels.slp -o analysis.h5 --min-occupancy 0.5
 |--------|---------|-------------|
 | `--h5-dim-order` | `matlab` | Axis ordering: `matlab` (SLEAP-compatible) or `standard` |
 | `--min-occupancy` | `0.0` | Filter tracks below this occupancy ratio (0-1) |
+| `--include-occluded` | off | Keep estimated `(x, y)` coordinates for occluded points in `tracks` instead of `NaN` |
+| `--save-embedding-vectors` | off | Persist appearance embedding vectors (`/embeddings`) |
 
 ---
 
@@ -793,6 +912,8 @@ sio export predictions.slp -o clip.csv --start 100 --end 500
 | `--h5-dim-order` | `matlab` | Axis ordering: `matlab` (SLEAP-compatible) or `standard` (frame-first) |
 | `--min-occupancy` | `0.0` | Filter tracks below this occupancy ratio (0-1) |
 | `--h5-metadata/--no-h5-metadata` | on | Save extended metadata for round-trip support |
+| `--include-occluded` | off | Keep estimated `(x, y)` coordinates for occluded points in `tracks` instead of `NaN` |
+| `--save-embedding-vectors` | off | Save appearance embedding vectors (`/embeddings`) in HDF5 output |
 
 #### Frame Selection
 
@@ -968,7 +1089,7 @@ splits/
 └── test.slp       # Test set (only if --test specified)
 ```
 
-Each output file includes provenance metadata:
+Each output file keeps the input file's provenance (except `filename`) and adds:
 
 - `source_labels`: Path to the original input file
 - `split`: Split name (`train`, `val`, or `test`)
@@ -1183,6 +1304,7 @@ Merged 2 files:
 | `--category` | `name` | Global category catalog dedup method (`name`, `identity`) |
 | `--frame` | `auto` | Frame merge strategy |
 | `--instance` | `spatial` | Instance matching method |
+| `--unmapped` | (auto) | How to fill unmapped nodes when merging partial skeletons: `absent` (hidden) or `unlabeled` (requires SLP 3.0) |
 | `--embed` | (none) | Embed frames in output (`user`, `all`, `suggestions`, `source`) |
 | `-v, --verbose` | off | Show detailed merge information |
 
@@ -1366,6 +1488,9 @@ sio embed labels.slp -o labels.pkg.slp --predictions --suggestions
 
 # Embed only suggestions (skip user frames)
 sio embed labels.slp -o labels.pkg.slp --no-user --suggestions
+
+# Store the frames as JPEG (quality 95) instead of PNG
+sio embed labels.slp -o labels.pkg.slp --image-format jpg --image-quality 95
 ```
 
 **Example output:**
@@ -1384,6 +1509,8 @@ Frames: user: 100, predictions: 50, suggestions: 25
 | `--user/--no-user` | on | Include frames with user-labeled instances |
 | `--predictions/--no-predictions` | off | Include frames with only predicted instances |
 | `--suggestions/--no-suggestions` | off | Include suggested frames for labeling |
+| `--image-format` | (auto) | Image format for embedded frames: `png`, `jpg` or `hdf5`. By default PNG/JPEG sources keep their format and everything else is PNG ([details](formats/slp.md#encoding-formats)) |
+| `--image-quality` | (encoder default) | JPEG quality (0-100) with `--image-format jpg`, or PNG compression level (0-9) with `--image-format png` |
 
 ### Frame Types
 
@@ -1798,8 +1925,9 @@ With default options, `sio fix` automatically:
 |--------|---------|-------------|
 | `--remove-unused-tracks` | True | Remove tracks not used by any instance |
 | `--remove-empty-frames` | True | Remove frames with no instances |
-| `--remove-empty-instances` | False | Remove instances with no visible points |
+| `--remove-empty-instances` | False | Remove instances with no labeled point that has a location (all-occluded instances are kept) |
 | `--remove-unlabeled-videos` | False | Remove videos with no labeled frames |
+| `--clean-legacy-points` | False | Clear stale coordinates on hidden points and unmark visible NaN points in SLP `< 3.0` files |
 
 #### Path Fixing Options
 
@@ -1888,6 +2016,18 @@ sio fix labels.slp \
     --no-remove-unused-tracks \
     --no-remove-empty-frames \
     --prefix /old/path /new/path
+```
+
+**Scenario: Cleaning legacy stale hidden points before upgrading to SLP 3.0**
+
+In SLP files created by SLEAP 1.x (`format_id < 3.0`), hidden nodes sometimes retain stale `(x, y)` coordinates from before they were hidden. Upgrading directly to SLP 3.0 turns those stale coordinates into occluded point estimates unless you clean them first:
+
+```bash
+# Inspect legacy point issues without modifying
+sio fix old_labels.slp --dry-run
+
+# Clean stale hidden coords and upgrade to SLP 3.0
+sio fix old_labels.slp -o clean_v3.slp --clean-legacy-points --slp-version v3
 ```
 
 **Scenario: Video color mode issues**
