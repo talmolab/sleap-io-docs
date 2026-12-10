@@ -417,6 +417,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#format-30-files-written-by-0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format 3.0 files written by 0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3886,6 +3897,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#format-30-files-written-by-0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format 3.0 files written by 0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3944,7 +3966,7 @@
 <tbody>
 <tr>
 <td>The SLP layout a save writes</td>
-<td>The 2.x layout, unless the labels were loaded from (or last saved as) format 3.0, or hold content only format 3.0 stores, such as occluded estimates (then format 3.0, with a warning; 0.9 always wrote 2.x)</td>
+<td>The 2.x layout, unless the labels were loaded from (or last saved as) format 3.0, or hold content only format 3.0 stores, such as occluded estimates or skeletons too large for the 2.x layout (then format 3.0, with a warning; 0.9 always wrote 2.x)</td>
 <td><code>slp_version="v3"</code> (<code>--slp-version v3</code>)</td>
 <td>Always format 3.0. <code>slp_version="v2"</code> always writes the 2.x layout. See <a href="../formats/slp/#which-layout-a-save-writes">Which layout a save writes</a>.</td>
 </tr>
@@ -4023,6 +4045,13 @@
 </code></pre></div>
 <p>It holds for the current process. Videos sent from it to worker processes (data loaders, <code>multiprocessing</code>) keep reading as they do here, but a worker that loads labels or videos itself needs the same line. For one video, pass <code>frame_timestamps="off"</code> to <code>sio.load_video</code>, or call <code>video.open(frame_timestamps="off")</code>; the choice is kept when that video is reopened, copied or pickled. It is not saved in labels files, so make it again after loading one.</p>
 <p><code>"off"</code> does not undo fixes to the <code>pyav</code> plugin itself, which 0.10.0a2 also has: jumping to frames in open-GOP video (the x265 default) and in AVI files with B-frames now lands on the right ones, and the first frame of a video whose grayscale is detected can differ by a level or two.</p>
+<h2 id="format-30-files-written-by-0100a3">Format 3.0 files written by 0.10.0a3<a class="headerlink" href="#format-30-files-written-by-0100a3" title="Permanent link">&para;</a></h2>
+<p>From 0.10.0a3, a format 3.0 file stores its skeletons in a <code>/skeletons_json</code> dataset instead of the <code>metadata/json</code> attribute, which HDF5 limits to 64 KB. Files in the 2.x layout, which a save writes by default, are not affected.</p>
+<ul>
+<li><strong>0.10.0a0 to 0.10.0a2 can't open these files.</strong> They refuse them with <code>requires SLP features this version of sleap-io doesn't support (skeletons_json); upgrade sleap-io to read it</code>. 0.10.0a3 reads the format 3.0 files those pre-releases wrote.</li>
+<li><strong>Skeletons too large for the 2.x layout can now be saved.</strong> A skeleton of a few hundred nodes with many edges takes more than 64 KB in the 2.x layout, and saving it failed in every layout. A default save now writes such labels in format 3.0, with a <code>SlpLayoutWarning</code>. <code>slp_version="v2"</code> raises a <code>ValueError</code> that says to save as format 3.0.</li>
+<li><strong>Code that reads skeletons with h5py</strong> finds no <code>skeletons</code> or <code>nodes</code> keys in the <code>metadata/json</code> attribute of these files. Use <code>sio.load_slp</code>, or read the dataset (see <a href="../formats/slp/#skeletons">Skeletons</a>).</li>
+</ul>
 <h2 id="python-and-pyav">Python and PyAV<a class="headerlink" href="#python-and-pyav" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Python 3.11 or newer.</strong> sleap-io 0.10 no longer supports Python 3.10; the 0.9.x releases remain available for it.</li>
