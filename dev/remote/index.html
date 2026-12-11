@@ -4308,6 +4308,19 @@ replacement):</p>
 whose message names the missing package and the
 <code>pip install 'sleap-io[cloud]'</code> install hint.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title"><code>gs://</code> and worker processes</p>
+<p>sleap-io reads <code>gs://</code>/<code>gcs://</code> URLs with <code>gcsfs.core.GCSFileSystem</code>, which
+speaks HTTP only, so a process that loaded labels from <code>gs://</code> can start
+forked workers (PyTorch data loaders, <code>multiprocessing</code> with the <code>"fork"</code>
+start method). The class that <code>fsspec.filesystem("gs")</code> returns also opens
+a gRPC channel, and a worker forked from a process that holds one hangs. If
+your own code opens <code>gs://</code> paths before forking, set
+<code>GCSFS_EXPERIMENTAL_ZB_HNS_SUPPORT=false</code> before <code>gcsfs</code> is imported, or
+start workers with <code>"spawn"</code> or <code>"forkserver"</code>. What gcsfs does over gRPC,
+such as reading Rapid Storage (zonal) buckets, is not available through
+sleap-io.</p>
+</div>
 <hr />
 <h2 id="streaming-modes-caching">Streaming modes &amp; caching<a class="headerlink" href="#streaming-modes-caching" title="Permanent link">&para;</a></h2>
 <p>The <code>stream_mode</code> keyword argument controls how bytes are fetched:</p>

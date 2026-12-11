@@ -411,6 +411,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -723,17 +734,6 @@
     <span class="md-ellipsis">
       
         v0.4.1
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v040" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.4.0
       
     </span>
   </a>
@@ -4128,6 +4128,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4446,17 +4457,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#v040" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.4.0
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4476,6 +4476,39 @@
 
 <div class="md-source-file"><a href="../changelog.md" title="View markdown source" class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11M13 9V3.5L18.5 9H13Z"/></svg></a></div>
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v0100a3"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a3">v0.10.0a3</a><a class="headerlink" href="#v0100a3" title="Permanent link">&para;</a></h2>
+<h1>sleap-io v0.10.0a3 Release Notes</h1>
+<blockquote>
+<p>Fourth pre-release of 0.10.0. Format 3.0 files now store skeletons in their own dataset, so skeletons of any size can be saved. See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a3/docs/upgrading.md">Upgrading to 0.10</a>.</p>
+</blockquote>
+<h2>Check before upgrading</h2>
+<p>Format 3.0 files written by this release can't be opened by 0.10.0a0, 0.10.0a1 or 0.10.0a2. Files in the 2.x layout, which a save writes by default, are not affected, and this release reads every file the earlier pre-releases wrote.</p>
+<ul>
+<li><strong>Upgrade every reader of your format 3.0 files together.</strong> An older pre-release refuses a new file with <code>requires SLP features this version of sleap-io doesn't support (skeletons_json); upgrade sleap-io to read it</code>. sleap-io.js reads these files from 0.6.0-alpha.6.</li>
+<li><strong>Code that reads skeletons with h5py</strong> finds no <code>skeletons</code> or <code>nodes</code> keys in the <code>metadata/json</code> attribute of a format 3.0 file. Use <code>sio.load_slp</code>, or read the <code>/skeletons_json</code> dataset.</li>
+</ul>
+<p>See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a3/docs/upgrading.md#format-30-files-written-by-0100a3">Format 3.0 files written by 0.10.0a3</a>.</p>
+<h2>Installation</h2>
+<p>Pre-releases are opt-in: plain <code>pip install sleap-io</code> continues to install the 0.9.x line.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install &quot;sleap-io&gt;=0.10.0a3&quot;
+# or with uv:
+uv pip install &quot;sleap-io&gt;=0.10.0a3&quot;"><pre>pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a3<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> or with uv:</span>
+uv pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a3<span class="pl-pds">"</span></span></pre></div>
+<h2>What's Changed since <code>v0.10.0a2</code></h2>
+<ul>
+<li><strong>Skeleton storage (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6911005753" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/646" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/646/hovercard" href="https://github.com/talmolab/sleap-io/pull/646">#646</a>):</strong>
+<ul>
+<li>Format 3.0 files store skeletons as compact JSON in a top-level <code>/skeletons_json</code> dataset. They were in the <code>metadata/json</code> attribute, which HDF5 limits to 64 KB, so saving a skeleton of a few hundred nodes with many edges failed.</li>
+<li>The new layout is also smaller: a skeleton of 713 nodes, 678 edges and 197 symmetries takes 23 KB, where the old one took 101 KB.</li>
+<li>Loading reads the dataset when a file has it, and the attribute otherwise.</li>
+<li>A format 3.0 file lists <code>skeletons_json</code> in its <code>required_features</code>, so a reader that doesn't know the dataset refuses the file instead of loading it without skeletons.</li>
+<li>Files in the 2.x layout are written as before. If a skeleton is too large for that layout, a default save writes format 3.0 with a <code>SlpLayoutWarning</code>, and <code>slp_version="v2"</code> raises a <code>ValueError</code> that says to save as format 3.0.</li>
+<li>Added <code>encode_skeletons_json</code> and <code>decode_skeletons_json</code> in <code>sleap_io.io.skeleton</code>. The layout is documented under <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a3/docs/formats/slp.md#skeletons">Skeletons</a>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.10.0a2...v0.10.0a3"><tt>v0.10.0a2...v0.10.0a3</tt></a></p>
 <h2 id="v0100a2"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a2">v0.10.0a2</a><a class="headerlink" href="#v0100a2" title="Permanent link">&para;</a></h2>
 <h1>sleap-io v0.10.0a2 Release Notes</h1>
 <blockquote>
@@ -11681,162 +11714,6 @@ labels.save(&quot;output.slp&quot;, restore_original_videos=False)"><pre><span c
 <li>Bump to v0.4.1 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3254784085" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/193" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/193/hovercard" href="https://github.com/talmolab/sleap-io/pull/193">#193</a></li>
 </ul>
 <p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.4.0...v0.4.1"><tt>v0.4.0...v0.4.1</tt></a></p>
-<h2 id="v040"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.4.0">v0.4.0</a><a class="headerlink" href="#v040" title="Permanent link">&para;</a></h2>
-<h2>Summary</h2>
-<h3>Overview</h3>
-<p>The v0.4.0 release of sleap-io introduces significant improvements to skeleton file handling, enhances the package file (.pkg.slp) saving performance, and fixes several important bugs. This release focuses on making skeleton data more accessible and improving the user experience when working with large datasets.</p>
-<h3>🚀 New Features</h3>
-<h4><strong>Standalone Skeleton Serialization (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210100368" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/178" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/178/hovercard" href="https://github.com/talmolab/sleap-io/pull/178">#178</a>)</strong></h4>
-<p>sleap-io now supports reading and writing skeleton files independently from label files. This feature enables:</p>
-<ul>
-<li>Loading skeleton definitions from <code>.json</code> files in SLEAP's jsonpickle format</li>
-<li>Saving skeletons for reuse across projects</li>
-<li>Working with multiple skeletons in a single file</li>
-</ul>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import sleap_io as sio
-
-# Load a skeleton
-skeleton = sio.load_skeleton(&quot;skeleton.json&quot;)
-
-# Save a skeleton  
-sio.save_skeleton(skeleton, &quot;output.json&quot;)
-
-# Also works with lists of skeletons
-skeletons = sio.load_skeleton(&quot;multiple_skeletons.json&quot;)
-sio.save_skeleton(skeletons, &quot;output.json&quot;)"><pre><span class="pl-k">import</span> <span class="pl-s1">sleap_io</span> <span class="pl-k">as</span> <span class="pl-s1">sio</span>
-
-<span class="pl-c"># Load a skeleton</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"skeleton.json"</span>)
-
-<span class="pl-c"># Save a skeleton  </span>
-<span class="pl-s1">sio</span>.<span class="pl-c1">save_skeleton</span>(<span class="pl-s1">skeleton</span>, <span class="pl-s">"output.json"</span>)
-
-<span class="pl-c"># Also works with lists of skeletons</span>
-<span class="pl-s1">skeletons</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"multiple_skeletons.json"</span>)
-<span class="pl-s1">sio</span>.<span class="pl-c1">save_skeleton</span>(<span class="pl-s1">skeletons</span>, <span class="pl-s">"output.json"</span>)</pre></div>
-<h4><strong>YAML Skeleton Format Support (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210331218" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/179" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/179/hovercard" href="https://github.com/talmolab/sleap-io/pull/179">#179</a>)</strong></h4>
-<p>Added support for human-readable YAML format for skeleton files, making it easier to:</p>
-<ul>
-<li>Manually create and edit skeleton definitions</li>
-<li>Version control skeleton configurations</li>
-<li>Share skeleton templates between projects</li>
-</ul>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import sleap_io as sio
-
-# Load from YAML
-skeleton = sio.load_skeleton(&quot;skeleton.yaml&quot;)
-
-# Save to YAML  
-sio.save_skeleton(skeleton, &quot;output.yml&quot;)"><pre><span class="pl-k">import</span> <span class="pl-s1">sleap_io</span> <span class="pl-k">as</span> <span class="pl-s1">sio</span>
-
-<span class="pl-c"># Load from YAML</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"skeleton.yaml"</span>)
-
-<span class="pl-c"># Save to YAML  </span>
-<span class="pl-s1">sio</span>.<span class="pl-c1">save_skeleton</span>(<span class="pl-s1">skeleton</span>, <span class="pl-s">"output.yml"</span>)</pre></div>
-<p><strong>Example YAML format:</strong></p>
-<div class="highlight highlight-source-yaml notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="Skeleton-0:
-  nodes:
-  - name: head
-  - name: thorax
-  - name: abdomen
-  edges:
-  - source:
-      name: head
-    destination:
-      name: thorax
-  symmetries:
-  - - name: eyeL
-    - name: eyeR"><pre><span class="pl-ent">Skeleton-0</span>:
-  <span class="pl-ent">nodes</span>:
-  - <span class="pl-ent">name</span>: <span class="pl-s">head</span>
-  - <span class="pl-ent">name</span>: <span class="pl-s">thorax</span>
-  - <span class="pl-ent">name</span>: <span class="pl-s">abdomen</span>
-  <span class="pl-ent">edges</span>:
-  - <span class="pl-ent">source</span>:
-      <span class="pl-ent">name</span>: <span class="pl-s">head</span>
-    <span class="pl-ent">destination</span>:
-      <span class="pl-ent">name</span>: <span class="pl-s">thorax</span>
-  <span class="pl-ent">symmetries</span>:
-  - <span class="pl-ent">- name</span>: <span class="pl-s">eyeL</span>
-    - <span class="pl-ent">name</span>: <span class="pl-s">eyeR</span></pre></div>
-<h4><strong>Frame Embedding Progress Bar (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3078861269" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/174" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/174/hovercard" href="https://github.com/talmolab/sleap-io/pull/174">#174</a>)</strong></h4>
-<p>Added a progress bar when embedding frames into <code>.pkg.slp</code> files, providing:</p>
-<ul>
-<li>Visual feedback during long embedding operations</li>
-<li>Better user experience when working with large datasets</li>
-<li>Estimate of remaining time for completion</li>
-</ul>
-<h3>🐛 Bug Fixes</h3>
-<h4><strong>Fixed Package File Saving with Embedded Videos (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3209895150" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/177" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/177/hovercard" href="https://github.com/talmolab/sleap-io/pull/177">#177</a>)</strong></h4>
-<ul>
-<li><strong>Changed default behavior</strong>: <code>embed=False</code> is now the default for fast-saving</li>
-<li><strong>Prevented data loss</strong>: Added detection for self-referential paths</li>
-<li><strong>Fixed video referencing</strong>: Correctly handles external video references</li>
-</ul>
-<p><strong>Impact:</strong> Users can now quickly save <code>.pkg.slp</code> files without re-embedding frames, significantly improving save performance for large projects.</p>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Fast save (default behavior)
-labels.save(&quot;file.slp&quot;)  # embed=False by default
-
-# Explicitly re-embed frames
-labels.save(&quot;file.slp&quot;, embed=True)"><pre><span class="pl-c"># Fast save (default behavior)</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"file.slp"</span>)  <span class="pl-c"># embed=False by default</span>
-
-<span class="pl-c"># Explicitly re-embed frames</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"file.slp"</span>, <span class="pl-s1">embed</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)</pre></div>
-<h4><strong>Fixed ImageVideo Backend Metadata Serialization (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3064860871" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/173" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/173/hovercard" href="https://github.com/talmolab/sleap-io/pull/173">#173</a>)</strong></h4>
-<ul>
-<li>Fixed compatibility issue with core SLEAP when using <code>ImageVideo</code> backend</li>
-<li>Resolved <code>cattrs</code> class inference errors</li>
-<li>Maintained backward compatibility with existing files</li>
-</ul>
-<p><strong>Impact:</strong> Users working with image sequences no longer encounter errors when loading files in core SLEAP.</p>
-<h3>🔧 Improvements</h3>
-<h4><strong>SLP Format v1.3 Support (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3209771870" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/176" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/176/hovercard" href="https://github.com/talmolab/sleap-io/pull/176">#176</a>)</strong></h4>
-<ul>
-<li>Added explicit support for SLEAP label format version 1.3</li>
-<li>Enhanced tracking score support on <code>Instance</code> objects</li>
-<li>Added comprehensive tests for format compatibility</li>
-</ul>
-<p><strong>Impact:</strong> Full compatibility with the latest SLEAP format features, including improved tracking metrics.</p>
-<h3>📦 Dependencies</h3>
-<ul>
-<li>Added <code>pyyaml</code> dependency for YAML skeleton format support</li>
-</ul>
-<h3>🔄 Migration Notes</h3>
-<h4>Default Embedding Behavior Change</h4>
-<p>The default behavior for saving <code>.pkg.slp</code> files has changed:</p>
-<ul>
-<li><strong>Before v0.4.0</strong>: <code>embed=True</code> (re-embeds all frames)</li>
-<li><strong>After v0.4.0</strong>: <code>embed=False</code> (references existing files)</li>
-</ul>
-<p>To maintain previous behavior, explicitly set <code>embed=True</code>:</p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="labels.save(&quot;output.pkg.slp&quot;, embed=True)"><pre><span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"output.pkg.slp"</span>, <span class="pl-s1">embed</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)</pre></div>
-<h4>No Breaking API Changes</h4>
-<p>All existing APIs remain compatible. New features are additive and do not affect existing functionality.</p>
-<h3>🎯 Why These Changes Matter</h3>
-<ol>
-<li><strong>Skeleton Management</strong>: Standalone skeleton files enable better project organization and reusability</li>
-<li><strong>Performance</strong>: Fast-saving package files dramatically reduces save times for large datasets</li>
-<li><strong>User Experience</strong>: Progress bars and better error messages improve workflow transparency</li>
-<li><strong>Compatibility</strong>: Bug fixes ensure smooth interoperability with core SLEAP</li>
-<li><strong>Flexibility</strong>: YAML format provides a human-friendly alternative for skeleton configuration</li>
-</ol>
-<p>This release enhances sleap-io's capabilities as a standalone utility for pose tracking data management while maintaining full compatibility with the SLEAP ecosystem.</p>
-<h2>Changelog</h2>
-<ul>
-<li>Fix the backend metadata being serialized to SLP for ImageVideo backends by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3064860871" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/173" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/173/hovercard" href="https://github.com/talmolab/sleap-io/pull/173">#173</a></li>
-<li>Frame embedding progress bar by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3078861269" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/174" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/174/hovercard" href="https://github.com/talmolab/sleap-io/pull/174">#174</a></li>
-<li>Implement SLP format v1.3 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3209771870" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/176" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/176/hovercard" href="https://github.com/talmolab/sleap-io/pull/176">#176</a></li>
-<li>Fix saving package files with embedded videos by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3209895150" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/177" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/177/hovercard" href="https://github.com/talmolab/sleap-io/pull/177">#177</a></li>
-<li>Standalone Skeleton serialization/deserialization by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210100368" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/178" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/178/hovercard" href="https://github.com/talmolab/sleap-io/pull/178">#178</a></li>
-<li>Add YAML support for skeleton serialization by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210331218" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/179" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/179/hovercard" href="https://github.com/talmolab/sleap-io/pull/179">#179</a></li>
-<li>Bump to v0.4.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3210394633" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/180" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/180/hovercard" href="https://github.com/talmolab/sleap-io/pull/180">#180</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.3.0...v0.4.0"><tt>v0.3.0...v0.4.0</tt></a></p>
 
 
 
