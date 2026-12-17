@@ -4320,7 +4320,7 @@
 <p>Analysis HDF5 files are <strong>presence-guarded</strong>: a pose-only project produces a compact file with only the core pose arrays, while SLP 3.0 projects seamlessly include any populated modalities:</p>
 <ul>
 <li><strong>Pose coordinates &amp; states</strong> (<code>tracks</code>, <code>track_occupancy</code>, <code>point_states</code>, <code>point_labeled</code>, optional <code>point_verified</code>, <code>instance_is_predicted</code>, and optional confidence scores)</li>
-<li><strong>Negative frames &amp; per-record metadata</strong> (<code>frame_is_negative</code>, <code>/frame_metadata</code>, <code>/instance_metadata</code>, <code>/bboxes/metadata</code>)</li>
+<li><strong>Negative frames &amp; per-record metadata</strong> (<code>frame_is_negative</code>, <code>/frame_metadata</code>, <code>/instance_metadata</code>, <code>/bboxes/metadata</code>). Per-point <code>point_metadata</code> isn't stored: saving instances that have it warns, naming the keys, and drops it.</li>
 <li><strong>Identities &amp; categories</strong> (<code>identity_names</code>/<code>identity_metadata</code>, <code>category_names</code>/<code>category_metadata</code>, plus dense pose-aligned index &amp; score arrays)</li>
 <li><strong>Standalone detections</strong> (<code>/centroids</code>, <code>/bboxes</code>, <code>/rois</code> as GeoJSON, <code>/masks</code> as plain <code>uint8</code> rasters + optional score maps, <code>/label_images</code> as plain <code>int32</code> rasters + objects + optional score maps)</li>
 <li><strong>Temporal events</strong> (<code>/event_types</code>, <code>/events</code> with optional framewise <code>float32</code> score traces)</li>
