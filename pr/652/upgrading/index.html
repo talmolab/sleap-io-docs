@@ -428,6 +428,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-since-0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes since 0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3908,6 +3919,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-since-0100a3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes since 0.10.0a3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4019,7 +4041,7 @@
 <li><strong>The <code>complete</code> point field is now called <code>verified</code>.</strong> <code>points["complete"]</code> (on arrays, single points and rows of an instance) still works, with a <code>DeprecationWarning</code>. The dictionary codec (<code>to_dict</code>, layout version 1.1.0) names the key <code>verified</code>, with no alias, and keeps hidden points' coordinates; the "points" dataframe has a new <code>labeled</code> column, and Analysis HDF5 files gain a <code>point_labeled</code> dataset.</li>
 <li><strong>The points dtype has a <code>labeled</code> field.</strong> Code that builds structured point arrays by hand needs it. <code>Instance.from_numpy</code> with five columns takes <code>x, y, visible, verified, labeled</code>.</li>
 <li><strong>Exports and hidden points.</strong> Label Studio skips hidden points. NWB predictions leaves a hidden point's frame out of that node's series (it reads back as NaN; 0.9 wrote the coordinates). NWB annotations writes occluded estimates with their coordinates and <code>node_visibility=False</code> (0.9 wrote NaN).</li>
-<li><strong>Saves can embed preview frames.</strong> <code>save_slp</code> (<code>preview="auto"</code>, the default) keeps preview frames the labels already hold and adds one downscaled JPEG frame when a local, non-embedded video already has an open reader. They go in an optional <code>/preview</code> group that doesn't change <code>format_id</code> or the layout, and that sleap-io 0.9 and SLEAP ignore. Pass <code>preview=False</code> to write none. See <a href="../formats/slp/#preview-frames">Preview Frames</a>.</li>
+<li><strong>Saves can embed preview frames.</strong> <code>save_slp</code> (<code>preview="auto"</code>, the default) keeps preview frames the labels already hold and adds one downscaled JPEG frame when a local, non-embedded video has been read (its reader is open, or its shape was read from the file). They go in an optional <code>/preview</code> group that doesn't change <code>format_id</code> or the layout, and that sleap-io 0.9 and SLEAP ignore. Pass <code>preview=False</code> to write none. See <a href="../formats/slp/#preview-frames">Preview Frames</a>.</li>
 <li><strong>Analysis HDF5 names are variable-length UTF-8 strings.</strong> <code>track_names</code>, <code>node_names</code> and <code>edge_names</code> were fixed-width byte strings (NumPy <code>S</code> dtype) in 0.9 and 0.10.0a0; they are now variable-length UTF-8 strings, like the new string datasets in the format. In h5py, <code>f["node_names"][:]</code> now returns an object array of <code>bytes</code> instead of an <code>S</code> array, so code that relied on the <code>S</code> dtype (its <code>.itemsize</code>, or <code>np.char</code> functions) needs changing; decoding each element with <code>.decode("utf-8")</code>, or reading with <code>f["node_names"].asstr("utf-8")[:]</code>, works for both (plain <code>.asstr()</code> fails on older files with non-ASCII names, whose UTF-8 bytes are tagged ASCII). Other HDF5 readers may return them as a different type too: MATLAB's <code>h5read</code>, for example, returns fixed-width strings as a padded character array but variable-length ones as a cell or string array. sleap-io reads both kinds. See <a href="../formats/analysis_h5/">Analysis HDF5</a>.</li>
 <li><strong>Variable frame rate videos read the right frames.</strong> In 0.9, jumping to a frame of a video whose frames are not evenly spaced in time (phone recordings, dropped frames) returned another frame with every plugin, while reading in order returned the right ones. With PyAV installed, the <code>opencv</code> and <code>pyav</code> plugins now read the timestamp of every frame from the index of such MP4 and MOV files (milliseconds, whatever the file size), so a read of any frame returns the one that reading in order returns, and the frame count can change. <strong>Labels made on such a video by jumping to frames may belong to other images than the ones now shown</strong>: see <a href="#frame-reads-that-differ-from-0100a1">Frame reads that differ from 0.10.0a1</a> for which videos are affected and how to go back. MKV files have no such index; pass <code>frame_timestamps="scan"</code> to read their frame timestamps too (about 2 s per hour of video on an SSD), which also makes their frame counts exact. See <a href="../model/video/#variable-frame-rate-videos">Variable frame rate videos</a>.</li>
 <li>
@@ -4056,6 +4078,13 @@
 <li><strong>0.10.0a0 to 0.10.0a2 can't open these files.</strong> They refuse them with <code>requires SLP features this version of sleap-io doesn't support (skeletons_json); upgrade sleap-io to read it</code>. 0.10.0a3 reads the format 3.0 files those pre-releases wrote.</li>
 <li><strong>Skeletons too large for the 2.x layout can now be saved.</strong> A skeleton of a few hundred nodes with many edges takes more than 64 KB in the 2.x layout, and saving it failed in every layout. A default save now writes such labels in format 3.0, with a <code>SlpLayoutWarning</code>. <code>slp_version="v2"</code> raises a <code>ValueError</code> that says to save as format 3.0.</li>
 <li><strong>Code that reads skeletons with h5py</strong> finds no <code>skeletons</code> or <code>nodes</code> keys in the <code>metadata/json</code> attribute of these files. Use <code>sio.load_slp</code>, or read the dataset (see <a href="../formats/slp/#skeletons">Skeletons</a>).</li>
+</ul>
+<h2 id="changes-since-0100a3">Changes since 0.10.0a3<a class="headerlink" href="#changes-since-0100a3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>gs://</code> is read over HTTP only.</strong> sleap-io reads <code>gs://</code> and <code>gcs://</code> URLs with gcsfs's HTTP client, so a process that loaded labels or videos from Google Cloud Storage can start forked workers (PyTorch data loaders, <code>multiprocessing</code> with the <code>"fork"</code> start method) without them hanging. Rapid Storage (zonal) buckets, which gcsfs reads over gRPC, can't be read through sleap-io. See <a href="../remote/#supported-schemes-install-matrix">Supported schemes</a>.</li>
+<li><strong>Reading a file from a URL no longer freezes now and then.</strong> If Python's garbage collector happened to free an HDF5 object on the thread that downloads the data, the program waited forever. Automatic garbage collection is now paused while HDF5 waits for a download.</li>
+<li><strong>Asking about a video no longer leaves its decoder open.</strong> <code>len(video)</code>, <code>video.shape</code>, <code>video.fps</code> and <code>repr(video)</code> close the reader they had to open, so going through the videos of a large project no longer holds a decoder, with its threads and buffers, per video. Reading frames keeps the reader open as before, and videos at a URL keep theirs. <code>labels.close_videos()</code> closes the readers of every video of a project while keeping the videos usable. See <a href="../model/video/#open-readers-and-decoder-threads">Open readers and decoder threads</a>.</li>
+<li><strong>Decoder threads can be set.</strong> <code>sio.set_default_decoder_threads(n)</code> sets how many threads each reader opened afterwards by the <code>opencv</code> and <code>pyav</code> plugins decodes with, and <code>decoder_threads=n</code> (<code>load_video</code>, <code>Video.from_filename</code>) sets it for one video. Fewer threads per video save memory when many videos are open at once.</li>
 </ul>
 <h2 id="python-and-pyav">Python and PyAV<a class="headerlink" href="#python-and-pyav" title="Permanent link">&para;</a></h2>
 <ul>
