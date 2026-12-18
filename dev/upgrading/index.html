@@ -439,6 +439,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-since-0100a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes since 0.10.0a4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3930,6 +3941,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-since-0100a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes since 0.10.0a4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-and-pyav" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4085,6 +4107,18 @@
 <li><strong>Reading a file from a URL no longer freezes now and then.</strong> If Python's garbage collector happened to free an HDF5 object on the thread that downloads the data, the program waited forever. Automatic garbage collection is now paused while HDF5 waits for a download.</li>
 <li><strong>Asking about a video no longer leaves its decoder open.</strong> <code>len(video)</code>, <code>video.shape</code>, <code>video.fps</code> and <code>repr(video)</code> close the reader they had to open, so going through the videos of a large project no longer holds a decoder, with its threads and buffers, per video. Reading frames keeps the reader open as before, and videos at a URL keep theirs. <code>labels.close_videos()</code> closes the readers of every video of a project while keeping the videos usable. See <a href="../model/video/#open-readers-and-decoder-threads">Open readers and decoder threads</a>.</li>
 <li><strong>Decoder threads can be set.</strong> <code>sio.set_default_decoder_threads(n)</code> sets how many threads each reader opened afterwards by the <code>opencv</code> and <code>pyav</code> plugins decodes with, and <code>decoder_threads=n</code> (<code>load_video</code>, <code>Video.from_filename</code>) sets it for one video. Fewer threads per video save memory when many videos are open at once.</li>
+</ul>
+<h2 id="changes-since-0100a4">Changes since 0.10.0a4<a class="headerlink" href="#changes-since-0100a4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>Equal categories are one catalog entry in SLP files.</strong> A detection given its category as a string (<code>category="mouse"</code>) gets a <code>Category</code> object of its own, and earlier versions stored one catalog entry per object, so a file of N boxes of one class held N entries with the same name. A save now writes categories that are equal by both <code>name</code> and <code>metadata</code> as one entry that all of their detections link to. Loading does the same for files already written the old way: <code>labels.categories</code> holds each such category once, and the detections share that one object. Three things to check:</p>
+<ul>
+<li><strong><code>len(labels.categories)</code> can be smaller after loading</strong> a file whose catalog repeated entries, and smaller after a save and reload than it was in memory. Saving does not change the objects in memory.</li>
+<li><strong>Detections that had separate but equal <code>Category</code> objects share one after loading,</strong> so changing its <code>name</code> or <code>metadata</code> changes it for all of them.</li>
+<li><strong>Two categories with the same name are kept apart only if their metadata differs.</strong> If you rely on two categories that are equal in both, give one of them a metadata entry.</li>
+</ul>
+<p>Older versions read the files this one writes. See <a href="../formats/slp/#categories">Categories</a>.</p>
+</li>
 </ul>
 <h2 id="python-and-pyav">Python and PyAV<a class="headerlink" href="#python-and-pyav" title="Permanent link">&para;</a></h2>
 <ul>
