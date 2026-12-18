@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../css/mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -411,6 +411,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -723,17 +734,6 @@
     <span class="md-ellipsis">
       
         v0.5.0
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#v041" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.4.1
       
     </span>
   </a>
@@ -4128,6 +4128,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0100a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10.0a4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0100a3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4446,17 +4457,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#v041" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v0.4.1
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4476,6 +4476,44 @@
 
 <div class="md-source-file"><a href="../changelog.md" title="View markdown source" class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11M13 9V3.5L18.5 9H13Z"/></svg></a></div>
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v0100a4"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a4">v0.10.0a4</a><a class="headerlink" href="#v0100a4" title="Permanent link">&para;</a></h2>
+<h1>sleap-io v0.10.0a4 Release Notes</h1>
+<blockquote>
+<p>Fifth pre-release of 0.10.0. Poses can carry extra values per point, projects with many videos no longer pile up open decoders, and reading from Google Cloud Storage no longer hangs forked workers. See <a href="https://github.com/talmolab/sleap-io/blob/v0.10.0a4/docs/upgrading.md">Upgrading to 0.10</a>.</p>
+</blockquote>
+<h2>Check before upgrading</h2>
+<ul>
+<li><strong>0.10.0a3 drops point metadata when it saves a file again.</strong> It opens files that have it without a warning. So does sleap-io.js up to 0.6.0-alpha.6. Upgrade every program that edits such files.</li>
+<li><strong>Rapid Storage (zonal) buckets on Google Cloud can't be read through sleap-io</strong>, because <code>gs://</code> is now read over HTTP only.</li>
+</ul>
+<h2>Installation</h2>
+<p>Pre-releases are opt-in: plain <code>pip install sleap-io</code> continues to install the 0.9.x line.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install &quot;sleap-io&gt;=0.10.0a4&quot;
+# or with uv:
+uv pip install &quot;sleap-io&gt;=0.10.0a4&quot;"><pre>pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a4<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> or with uv:</span>
+uv pip install <span class="pl-s"><span class="pl-pds">"</span>sleap-io&gt;=0.10.0a4<span class="pl-pds">"</span></span></pre></div>
+<h2>What's Changed since <code>v0.10.0a3</code></h2>
+<ul>
+<li><strong>Metadata per point (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7045781489" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/650" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/650/hovercard" href="https://github.com/talmolab/sleap-io/pull/650">#650</a>):</strong>
+<ul>
+<li><code>Instance.point_metadata</code> and <code>PredictedInstance.point_metadata</code> hold named columns with one value per node: booleans, integers, numbers or strings, with missing values. <code>from_numpy</code> takes <code>point_metadata=</code>.</li>
+<li>The values follow their points when nodes are swapped, reordered, renamed, removed or merged.</li>
+<li>They are stored only in format 3.0. A default save of labels that hold any writes format 3.0 with a <code>SlpLayoutWarning</code>; <code>slp_version="v2"</code> drops them with a warning.</li>
+<li><code>Labels.check_metadata()</code> returns two more tables, <code>"points"</code> and <code>"pred_points"</code>, and can also raise <code>ValueError</code> and <code>OverflowError</code>.</li>
+</ul>
+</li>
+<li><strong>Fewer open video decoders (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6989893686" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/649" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/649/hovercard" href="https://github.com/talmolab/sleap-io/pull/649">#649</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7057164475" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/651" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/651/hovercard" href="https://github.com/talmolab/sleap-io/pull/651">#651</a>):</strong>
+<ul>
+<li><code>len(video)</code>, <code>video.shape</code>, <code>video.fps</code> and <code>repr(video)</code> close the reader they had to open, so going through the videos of a large project no longer holds a decoder per video. Videos at a URL keep theirs.</li>
+<li>New: <code>sio.set_default_decoder_threads(n)</code>, <code>decoder_threads=</code> on <code>load_video</code> and <code>Video.from_filename</code>, and <code>Labels.close_videos()</code>.</li>
+</ul>
+</li>
+<li><strong>Google Cloud Storage and forked workers (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6935012720" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/648" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/648/hovercard" href="https://github.com/talmolab/sleap-io/pull/648">#648</a>):</strong> on Linux, a process that had loaded a file from <code>gs://</code> could hang the workers it forked, such as PyTorch data loaders. <code>gs://</code> is now read with an HTTP client that can be forked. Credentials and fsspec settings work as before.</li>
+<li><strong>Reading from a URL can no longer freeze when garbage is collected (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7067960048" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/654" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/654/hovercard" href="https://github.com/talmolab/sleap-io/pull/654">#654</a>):</strong> if Python's garbage collector freed an HDF5 object on the thread that downloads the data, loading the file waited forever. Earlier versions have this problem too.</li>
+<li><strong>Follow-ups to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7045781489" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/650" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/650/hovercard" href="https://github.com/talmolab/sleap-io/pull/650">#650</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7058200585" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/653" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/653/hovercard" href="https://github.com/talmolab/sleap-io/pull/653">#653</a>):</strong> booleans written by sleap-io.js read back as booleans instead of 0 and 1, saving to Analysis HDF5 warns that point metadata is not stored there, and <code>sio show</code> lists it.</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.10.0a3...v0.10.0a4"><tt>v0.10.0a3...v0.10.0a4</tt></a></p>
 <h2 id="v0100a3"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.10.0a3">v0.10.0a3</a><a class="headerlink" href="#v0100a3" title="Permanent link">&para;</a></h2>
 <h1>sleap-io v0.10.0a3 Release Notes</h1>
 <blockquote>
@@ -11555,165 +11593,6 @@ uv run pytest tests/</pre></div>
 <li>Documentation improvements for Claude Code and contributors by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3335914574" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/215" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/215/hovercard" href="https://github.com/talmolab/sleap-io/pull/215">#215</a></li>
 </ul>
 <p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.4.1...v0.5.0"><tt>v0.4.1...v0.5.0</tt></a></p>
-<h2 id="v041"><a href="https://github.com/talmolab/sleap-io/releases/tag/v0.4.1">v0.4.1</a><a class="headerlink" href="#v041" title="Permanent link">&para;</a></h2>
-<h2>Summary</h2>
-<h3>Overview</h3>
-<p>The v0.4.1 release of sleap-io introduces experimental Ultralytics YOLO pose format support, enhances skeleton loading capabilities, and provides important improvements to video reference handling in saved files. This release focuses on expanding format compatibility and giving users more control over their workflow when working with package files and predictions.</p>
-<p><strong><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> Important:</strong> This release includes a critical fix (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250374686" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/185" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/185/hovercard" href="https://github.com/talmolab/sleap-io/pull/185">#185</a>) for skeleton decoding that affected v0.4.0. Users working with skeletons should upgrade immediately.</p>
-<h3>🚀 New Features</h3>
-<h4><strong>Ultralytics YOLO Pose Format Support (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3229867219" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/183" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/183/hovercard" href="https://github.com/talmolab/sleap-io/pull/183">#183</a>)</strong> [Experimental]</h4>
-<p>sleap-io now provides experimental support for reading and writing pose annotations in the Ultralytics YOLO pose format, enabling seamless integration with YOLO-based pose estimation workflows.</p>
-<p><strong>Note:</strong> This is an initial implementation that has not yet been battle-tested in production environments. Please report any issues or edge cases you encounter.</p>
-<p>This feature includes:</p>
-<ul>
-<li>Full support for YOLO's normalized coordinate system</li>
-<li>Multi-instance pose annotations</li>
-<li>Automatic skeleton configuration from <code>data.yaml</code> files</li>
-<li>Integration with train/val/test splits</li>
-</ul>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import sleap_io as sio
-
-# Load YOLO pose annotations
-labels = sio.load_ultralytics(
-    labels_dir=&quot;path/to/labels&quot;,
-    image_dir=&quot;path/to/images&quot;, 
-    data_yaml=&quot;path/to/data.yaml&quot;
-)
-
-# Save in YOLO format with train/val/test splits
-sio.save_ultralytics(
-    labels,
-    save_dir=&quot;yolo_dataset&quot;,
-    split_fractions=(0.8, 0.1, 0.1)  # 80% train, 10% val, 10% test
-)
-
-# Also works via the generic API
-labels = sio.load_file(&quot;path/to/labels/*.txt&quot;)  # Auto-detects YOLO format
-labels.save(&quot;output_dir&quot;, format=&quot;ultralytics&quot;)"><pre><span class="pl-k">import</span> <span class="pl-s1">sleap_io</span> <span class="pl-k">as</span> <span class="pl-s1">sio</span>
-
-<span class="pl-c"># Load YOLO pose annotations</span>
-<span class="pl-s1">labels</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_ultralytics</span>(
-    <span class="pl-s1">labels_dir</span><span class="pl-c1">=</span><span class="pl-s">"path/to/labels"</span>,
-    <span class="pl-s1">image_dir</span><span class="pl-c1">=</span><span class="pl-s">"path/to/images"</span>, 
-    <span class="pl-s1">data_yaml</span><span class="pl-c1">=</span><span class="pl-s">"path/to/data.yaml"</span>
-)
-
-<span class="pl-c"># Save in YOLO format with train/val/test splits</span>
-<span class="pl-s1">sio</span>.<span class="pl-c1">save_ultralytics</span>(
-    <span class="pl-s1">labels</span>,
-    <span class="pl-s1">save_dir</span><span class="pl-c1">=</span><span class="pl-s">"yolo_dataset"</span>,
-    <span class="pl-s1">split_fractions</span><span class="pl-c1">=</span>(<span class="pl-c1">0.8</span>, <span class="pl-c1">0.1</span>, <span class="pl-c1">0.1</span>)  <span class="pl-c"># 80% train, 10% val, 10% test</span>
-)
-
-<span class="pl-c"># Also works via the generic API</span>
-<span class="pl-s1">labels</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_file</span>(<span class="pl-s">"path/to/labels/*.txt"</span>)  <span class="pl-c"># Auto-detects YOLO format</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"output_dir"</span>, <span class="pl-s1">format</span><span class="pl-c1">=</span><span class="pl-s">"ultralytics"</span>)</pre></div>
-<h4><strong>Video Reference Restoration Control (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3253340725" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/192" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/192/hovercard" href="https://github.com/talmolab/sleap-io/pull/192">#192</a>)</strong></h4>
-<p>Added fine-grained control over video references when saving SLEAP files. This is particularly useful when working with predictions made on <code>.pkg.slp</code> files, allowing you to maintain references to the specific package files used for inference.</p>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import sleap_io as sio
-
-# Load a package file used for training/inference
-labels = sio.load_file(&quot;train.pkg.slp&quot;)
-
-# Run inference...
-
-# Save predictions while preserving reference to train.pkg.slp
-labels.save(&quot;predictions.slp&quot;, embed=False, restore_original_videos=False)
-
-# Default behavior still restores original video references
-labels.save(&quot;predictions_default.slp&quot;)  # Links to original video files"><pre><span class="pl-k">import</span> <span class="pl-s1">sleap_io</span> <span class="pl-k">as</span> <span class="pl-s1">sio</span>
-
-<span class="pl-c"># Load a package file used for training/inference</span>
-<span class="pl-s1">labels</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_file</span>(<span class="pl-s">"train.pkg.slp"</span>)
-
-<span class="pl-c"># Run inference...</span>
-
-<span class="pl-c"># Save predictions while preserving reference to train.pkg.slp</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"predictions.slp"</span>, <span class="pl-s1">embed</span><span class="pl-c1">=</span><span class="pl-c1">False</span>, <span class="pl-s1">restore_original_videos</span><span class="pl-c1">=</span><span class="pl-c1">False</span>)
-
-<span class="pl-c"># Default behavior still restores original video references</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"predictions_default.slp"</span>)  <span class="pl-c"># Links to original video files</span></pre></div>
-<p><strong>Benefits:</strong></p>
-<ul>
-<li>Track which exact dataset split was used for predictions</li>
-<li>Compare inference results across different models</li>
-<li>Maintain data lineage for reproducible workflows</li>
-</ul>
-<h3>🐛 Bug Fixes</h3>
-<h4><strong>Critical Fix: Skeleton Decoding for Complex Skeletons (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250374686" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/185" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/185/hovercard" href="https://github.com/talmolab/sleap-io/pull/185">#185</a>)</strong> 🚨</h4>
-<ul>
-<li>Fixed a critical bug introduced in v0.4.0 where skeletons with 32+ nodes or non-sequential py/id assignments would fail to decode</li>
-<li>Removed hardcoded assumptions about py/id patterns that only worked for simple skeletons</li>
-<li>Now correctly handles arbitrary py/id assignments in skeleton data</li>
-</ul>
-<p><strong>Impact:</strong> This bug affected v0.4.0 and prevented users with complex skeletons (e.g., full fly body models with 32 nodes) from loading their data. If you use complex skeletons and are on v0.4.0, upgrading to v0.4.1 is strongly recommended.</p>
-<h3>🔧 Improvements</h3>
-<h4><strong>Enhanced Skeleton Loading API (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250423097" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/187" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/187/hovercard" href="https://github.com/talmolab/sleap-io/pull/187">#187</a>)</strong></h4>
-<p>The <code>load_skeleton()</code> function now intelligently loads skeletons from multiple sources:</p>
-<ul>
-<li><strong><code>.slp</code> files</strong>: Extract skeletons directly from SLEAP project files</li>
-<li><strong>Training config JSON</strong>: Automatically detect and extract embedded skeletons</li>
-<li><strong>Existing formats</strong>: Continue to support standalone skeleton JSON/YAML files</li>
-</ul>
-<p><strong>Usage:</strong></p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import sleap_io as sio
-
-# Load from various sources
-skeleton = sio.load_skeleton(&quot;project.slp&quot;)           # From SLEAP project
-skeleton = sio.load_skeleton(&quot;training_config.json&quot;)  # From training config
-skeleton = sio.load_skeleton(&quot;skeleton.yaml&quot;)         # Standalone YAML
-skeleton = sio.load_skeleton(&quot;skeleton.json&quot;)         # Standalone JSON"><pre><span class="pl-k">import</span> <span class="pl-s1">sleap_io</span> <span class="pl-k">as</span> <span class="pl-s1">sio</span>
-
-<span class="pl-c"># Load from various sources</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"project.slp"</span>)           <span class="pl-c"># From SLEAP project</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"training_config.json"</span>)  <span class="pl-c"># From training config</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"skeleton.yaml"</span>)         <span class="pl-c"># Standalone YAML</span>
-<span class="pl-s1">skeleton</span> <span class="pl-c1">=</span> <span class="pl-s1">sio</span>.<span class="pl-c1">load_skeleton</span>(<span class="pl-s">"skeleton.json"</span>)         <span class="pl-c"># Standalone JSON</span></pre></div>
-<h4><strong>Strengthened Test Coverage (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250565566" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/190" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/190/hovercard" href="https://github.com/talmolab/sleap-io/pull/190">#190</a>)</strong></h4>
-<ul>
-<li>Enhanced skeleton test assertions with specific expected values</li>
-<li>Improved test clarity and regression detection</li>
-<li>Ensures skeleton loading behavior is consistent and reliable</li>
-</ul>
-<h3>📦 Dependencies</h3>
-<p>No new dependencies added in this release.</p>
-<h3>🔄 Migration Notes</h3>
-<h4>Video Reference Behavior</h4>
-<p>The new <code>restore_original_videos</code> parameter defaults to <code>True</code>, maintaining existing behavior:</p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# These are equivalent (default behavior preserved)
-labels.save(&quot;output.slp&quot;)
-labels.save(&quot;output.slp&quot;, restore_original_videos=True)
-
-# New option to preserve package file references
-labels.save(&quot;output.slp&quot;, restore_original_videos=False)"><pre><span class="pl-c"># These are equivalent (default behavior preserved)</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"output.slp"</span>)
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"output.slp"</span>, <span class="pl-s1">restore_original_videos</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)
-
-<span class="pl-c"># New option to preserve package file references</span>
-<span class="pl-s1">labels</span>.<span class="pl-c1">save</span>(<span class="pl-s">"output.slp"</span>, <span class="pl-s1">restore_original_videos</span><span class="pl-c1">=</span><span class="pl-c1">False</span>)</pre></div>
-<h4>No Breaking API Changes</h4>
-<p>All existing APIs remain compatible. New features are additive and do not affect existing functionality.</p>
-<h3>🎯 Why These Changes Matter</h3>
-<ol>
-<li><strong>Format Interoperability</strong>: YOLO pose format support enables integration with a wider ecosystem of pose estimation tools</li>
-<li><strong>Workflow Control</strong>: Video reference preservation gives users control over their data lineage and prediction tracking</li>
-<li><strong>Reliability</strong>: Bug fixes for complex skeletons ensure sleap-io works with diverse anatomical models</li>
-<li><strong>Developer Experience</strong>: Enhanced skeleton loading API reduces code complexity when working with different file formats</li>
-<li><strong>Quality Assurance</strong>: Improved test coverage ensures long-term stability and catches regressions early</li>
-</ol>
-<p>This release strengthens sleap-io's position as a versatile tool for pose tracking data management, improving both compatibility with external tools and control over complex workflows.</p>
-<h2>Changelog</h2>
-<ul>
-<li>Add Ultralytics YOLO pose format support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3229867219" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/183" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/183/hovercard" href="https://github.com/talmolab/sleap-io/pull/183">#183</a></li>
-<li>Fix skeleton decoding for non-sequential py/id assignments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250374686" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/185" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/185/hovercard" href="https://github.com/talmolab/sleap-io/pull/185">#185</a></li>
-<li>Skeleton API enhancements by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250423097" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/187" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/187/hovercard" href="https://github.com/talmolab/sleap-io/pull/187">#187</a></li>
-<li>Strengthen skeleton test assertions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3250565566" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/190" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/190/hovercard" href="https://github.com/talmolab/sleap-io/pull/190">#190</a></li>
-<li>Add video reference restoration control by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3253340725" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/192" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/192/hovercard" href="https://github.com/talmolab/sleap-io/pull/192">#192</a></li>
-<li>Bump to v0.4.1 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/talmo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/talmo">@talmo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3254784085" data-permission-text="Title is private" data-url="https://github.com/talmolab/sleap-io/issues/193" data-hovercard-type="pull_request" data-hovercard-url="/talmolab/sleap-io/pull/193/hovercard" href="https://github.com/talmolab/sleap-io/pull/193">#193</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/talmolab/sleap-io/compare/v0.4.0...v0.4.1"><tt>v0.4.0...v0.4.1</tt></a></p>
 
 
 
